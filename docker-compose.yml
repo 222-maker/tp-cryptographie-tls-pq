@@ -1,0 +1,37 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: tls-server
+    volumes:
+      - ./certs:/tls/certs
+    networks:
+      - tls-lab
+    command:
+      - s_server
+      - -accept
+      - "4433"
+      - -tls1_3
+      - -cert
+      - /tls/certs/server.crt
+      - -key
+      - /tls/certs/server.key
+      - -groups
+      - X25519
+
+  client:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: tls-client
+    entrypoint: ["/bin/sh"]
+    command: ["-c", "while true; do sleep 3600; done"]
+    depends_on:
+      - server
+    networks:
+      - tls-lab
+
+networks:
+  tls-lab:
+    driver: bridge
