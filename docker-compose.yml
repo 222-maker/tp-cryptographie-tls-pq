@@ -4,6 +4,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile
     container_name: tls-server
+    stdin_open: true
     volumes:
       - ./certs:/tls/certs
     networks:
@@ -18,7 +19,7 @@ services:
       - -key
       - /tls/certs/server.key
       - -groups
-      - X25519
+      - ${GROUP:-X25519}
 
   client:
     build:
