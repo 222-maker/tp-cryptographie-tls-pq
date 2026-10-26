@@ -4,34 +4,44 @@ services:
       context: .
       dockerfile: docker/Dockerfile
     container_name: tls-server
-    stdin_open: true
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - GROUP=${GROUP:-X25519MLKEM768:X25519:P-256}
+      - CERT_FILE=${CERT_FILE:-/tls/certs/server.crt}
+      - KEY_FILE=${KEY_FILE:-/tls/certs/server.key}
+      - SERVER_PORT=4433
     volumes:
       - ./certs:/tls/certs
+      - ./captures:/tls/captures
+      - ./results:/tls/results
+      - ./scripts:/tls/scripts
     networks:
       - tls-lab
-    command:
-      - s_server
-      - -accept
-      - "4433"
-      - -tls1_3
-      - -cert
-      - /tls/certs/server.crt
-      - -key
-      - /tls/certs/server.key
-      - -groups
-      - ${GROUP:-X25519}
+    entrypoint: ["/bin/bash", "/tls/scripts/server_entrypoint.sh"]
 
   client:
     build:
       context: .
       dockerfile: docker/Dockerfile
     container_name: tls-client
-    entrypoint: ["/bin/sh"]
-    command: ["-c", "while true; do sleep 3600; done"]
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./certs:/tls/certs
+      - ./captures:/tls/captures
+      - ./results:/tls/results
+      - ./scripts:/tls/scripts
+      - ./analysis:/tls/analysis
+    environment:
+      - SERVER_HOST=tls-server
+      - SERVER_PORT=4433
     depends_on:
       - server
     networks:
       - tls-lab
+    entrypoint: ["/bin/bash"]
+    command: ["-c", "while true; do sleep 3600; done"]
 
 networks:
   tls-lab:
