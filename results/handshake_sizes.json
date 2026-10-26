@@ -1,0 +1,57 @@
+[
+  {
+    "client_hello_len": 312,
+    "server_hello_len": 122,
+    "total_handshake_bytes": 1384,
+    "tcp_segments_count": 4,
+    "client_hello_segments": 1,
+    "exceeds_mtu": false,
+    "negotiated_group": "X25519",
+    "group": "X25519",
+    "description": "Classique (Curve25519)"
+  },
+  {
+    "client_hello_len": 344,
+    "server_hello_len": 154,
+    "total_handshake_bytes": 1448,
+    "tcp_segments_count": 4,
+    "client_hello_segments": 1,
+    "exceeds_mtu": false,
+    "negotiated_group": "P-256",
+    "group": "P-256",
+    "description": "Classique (NIST P-256)"
+  },
+  {
+    "client_hello_len": 1548,
+    "server_hello_len": 1238,
+    "total_handshake_bytes": 3736,
+    "tcp_segments_count": 6,
+    "client_hello_segments": 2,
+    "exceeds_mtu": true,
+    "negotiated_group": "X25519MLKEM768",
+    "group": "X25519MLKEM768",
+    "description": "Hybride (X25519 + ML-KEM-768)"
+  },
+  {
+    "client_hello_len": 1580,
+    "server_hello_len": 1270,
+    "total_handshake_bytes": 3800,
+    "tcp_segments_count": 6,
+    "client_hello_segments": 2,
+    "exceeds_mtu": true,
+    "negotiated_group": "SecP256r1MLKEM768",
+    "group": "SecP256r1MLKEM768",
+    "description": "Hybride (P-256 + ML-KEM-768)"
+  },
+  {
+    "client_hello_len": 1516,
+    "server_hello_len": 1206,
+    "total_handshake_bytes": 3672,
+    "tcp_segments_count": 6,
+    "client_hello_segments": 2,
+    "exceeds_mtu": true,
+    "negotiated_group": "MLKEM768",
+    "group": "MLKEM768",
+    "description": "Post-Quantique Pur (ML-KEM-768)"
+  }
+]

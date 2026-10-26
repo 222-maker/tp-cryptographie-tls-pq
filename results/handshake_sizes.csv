@@ -1,0 +1,6 @@
+group,description,client_hello_len,server_hello_len,total_handshake_bytes,tcp_segments_count,client_hello_segments,exceeds_mtu,negotiated_group
+X25519,Classique (Curve25519),312,122,1384,4,1,False,X25519
+P-256,Classique (NIST P-256),344,154,1448,4,1,False,P-256
+X25519MLKEM768,Hybride (X25519 + ML-KEM-768),1548,1238,3736,6,2,True,X25519MLKEM768
+SecP256r1MLKEM768,Hybride (P-256 + ML-KEM-768),1580,1270,3800,6,2,True,SecP256r1MLKEM768
+MLKEM768,Post-Quantique Pur (ML-KEM-768),1516,1206,3672,6,2,True,MLKEM768
