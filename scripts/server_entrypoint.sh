@@ -1,29 +1,38 @@
 #!/bin/bash
-set -e
+# Lance un s_server TLS 1.3 par profil de certificat, chacun sur son port.
+# Tous acceptent les mêmes groupes (variable TLS_GROUPS) ; le client choisit.
+set -euo pipefail
 
-GROUP="${GROUP:-X25519MLKEM768}"
-CERT="${CERT_FILE:-/tls/certs/server.crt}"
-KEY="${KEY_FILE:-/tls/certs/server.key}"
-PORT="${SERVER_PORT:-4433}"
-EXTRA_OPTS="${EXTRA_SERVER_OPTS:-}"
+TLS_GROUPS="${TLS_GROUPS:-X25519MLKEM768:SecP256r1MLKEM768:MLKEM768:X25519:P-256}"
+CERTS=/tls/certs
 
-echo "[SERVER] Démarrage du serveur TLS 1.3 OpenSSL..."
-echo "[SERVER] OpenSSL Version: $(openssl version)"
-echo "[SERVER] Port: $PORT | Groupe(s): $GROUP"
-echo "[SERVER] Certificat: $CERT"
+# profil:port — doit rester synchronisé avec scripts/bench_config.py
+PROFILES="ecdsa-p256:4433 mldsa44:4434 mldsa65:4435 mldsa87:4436 rsa2048:4437"
 
-# Boucle pour redémarrer le serveur à chaque session ou maintenir en continu
-# s_server avec -www permet de servir une réponse HTTP statique avec les détails de session TLS
-while true; do
-    echo "[SERVER] Écoute sur le port $PORT..."
-    openssl s_server \
-        -accept "$PORT" \
-        -tls1_3 \
-        -cert "$CERT" \
-        -key "$KEY" \
-        -groups "$GROUP" \
-        -www \
-        $EXTRA_OPTS
-    echo "[SERVER] Connexion traitée ou arrêt. Redémarrage dans 1s..."
-    sleep 1
+echo "[SERVER] $(openssl version)"
+echo "[SERVER] Groupes acceptés : $TLS_GROUPS"
+
+for entry in $PROFILES; do
+    profile="${entry%%:*}"
+    port="${entry##*:}"
+    dir="$CERTS/$profile"
+    if [[ ! -f "$dir/leaf.crt" ]]; then
+        echo "[SERVER] $profile absent ($dir/leaf.crt) : lancer d'abord scripts/generate_certs.sh" >&2
+        continue
+    fi
+    echo "[SERVER] $profile -> port $port"
+    # Boucle de relance : s_server ne doit jamais rester arrêté pendant une campagne.
+    (
+        while true; do
+            openssl s_server -quiet \
+                -accept "$port" -tls1_3 \
+                -groups "$TLS_GROUPS" \
+                -cert "$dir/leaf.crt" -key "$dir/leaf.key" \
+                -cert_chain "$dir/intermediate.crt" \
+                </dev/null >/dev/null 2>>"/tmp/s_server_${profile}.log" || true
+            sleep 0.2
+        done
+    ) &
 done
+
+wait
