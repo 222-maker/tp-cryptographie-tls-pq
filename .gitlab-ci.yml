@@ -15,25 +15,22 @@ lint-job:
     - python3 -m py_compile scripts/*.py analysis/*.py
     - echo "[OK] Tous les scripts Python sont syntaxiquement valides."
 
-# Stage 2 : Test de la génération automatique des certificats X.509
+# Stage 2 : Test de la génération automatique des chaînes de certificats
+# (même image figée que le banc : OpenSSL 3.5 avec ML-DSA)
 certs-job:
   stage: test-certs
-  image: alpine:latest
-  before_script:
-    - apk add --no-cache openssl bash python3
+  image:
+    name: nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+    entrypoint: [""]
   script:
-    - echo "=== Test de génération des certificats X.509 ==="
-    - python3 scripts/generate_certs.py
-    - ls -la certs/
-    - test -f certs/ca.crt
-    - test -f certs/server_ecdsa.crt
-    - test -f certs/server_rsa2048.crt
-    - echo "[OK] Tous les certificats ont été générés avec succès."
+    - echo "=== Test de génération des chaînes de certificats ==="
+    - bash scripts/generate_certs.sh "$CI_PROJECT_DIR/certs"
+    - for p in ecdsa-p256 rsa2048 mldsa44 mldsa65 mldsa87; do test -f certs/$p/leaf.crt && test -f certs/$p/intermediate.crt || exit 1; done
+    - echo "[OK] Toutes les chaînes ont été générées et vérifiées."
   artifacts:
     name: "tls-certificates-${CI_COMMIT_REF_SLUG}"
     paths:
-      - certs/*.crt
-      - certs/*.key
+      - certs/*/*.crt
     expire_in: 1 week
 
 # Stage 3 : Exécution du banc de mesure et génération des graphiques
