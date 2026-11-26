@@ -38,3 +38,6 @@ captures/*.pcapng
 
 # Chaînes de certificats : régénérées à chaque campagne par scripts/generate_certs.sh
 certs/*/
+
+# Captures brutes des campagnes latence/certificats (volumineuses, régénérables)
+captures/raw/
