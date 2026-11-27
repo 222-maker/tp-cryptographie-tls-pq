@@ -8,7 +8,7 @@ Ce dépôt contient le banc de mesure reproductible et les campagnes expériment
 
 Conformément aux exigences du sujet 7, le travail est réparti équitablement en 2 volets complémentaires :
 
-### 🔹 Partie 1 : Banc de Mesure, Coût sur le fil et Performances (Notre Branche)
+### 🔹 Partie 1 : Banc de Mesure, Coût sur le fil et Performances 
 *Branche Git : `feature/banc-mesures-et-performances`*
 1. **Infrastructure & Reproductibilité (7.1)** :
    - Image Docker figée (OpenSSL 3.5, `tc netem`, `tcpdump`, `tshark`, `python3`) et topologie client/serveur avec `docker compose`.
@@ -28,7 +28,7 @@ Conformément aux exigences du sujet 7, le travail est réparti équitablement e
 
 ---
 
-### 🔸 Partie 2 : Scénarios de Dégradation, Repli et Étude Théorique (Partie Binôme)
+### 🔸 Partie 2 : Scénarios de Dégradation, Repli et Étude Théorique 
 *Branche Git recommandée : `feature/degradation-et-theorie`*
 1. **Interopérabilité et Dégradation (7.3)** :
    - **Scénario HelloRetryRequest (HRR)** : Forcer un mismatch sur le premier `key_share` pour mesurer le surcoût de 1 RTT supplémentaire (captures `.pcap` à l'appui).
