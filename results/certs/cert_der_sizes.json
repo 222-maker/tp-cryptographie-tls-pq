@@ -1,0 +1,27 @@
+{
+ "ecdsa-p256": {
+  "leaf": 524,
+  "intermediate": 493,
+  "root": 493
+ },
+ "mldsa44": {
+  "leaf": 4118,
+  "intermediate": 4083,
+  "root": 4083
+ },
+ "mldsa65": {
+  "leaf": 5646,
+  "intermediate": 5611,
+  "root": 5612
+ },
+ "mldsa87": {
+  "leaf": 7604,
+  "intermediate": 7570,
+  "root": 7570
+ },
+ "rsa2048": {
+  "leaf": 917,
+  "intermediate": 882,
+  "root": 883
+ }
+}

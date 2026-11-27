@@ -1,120 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 500" width="100%" height="100%" style="font-family: Arial, sans-serif; background-color: #ffffff;">
-<text x="425.0" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Latence du Handshake TLS 1.3 en fonction du RTT (tc netem)</text>
-<line x1="90" y1="430.0" x2="690" y2="430.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="434.0" text-anchor="end" font-size="12" fill="#64748b">0.0</text>
-<line x1="90" y1="356.0" x2="690" y2="356.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="360.0" text-anchor="end" font-size="12" fill="#64748b">27.8</text>
-<line x1="90" y1="282.0" x2="690" y2="282.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="286.0" text-anchor="end" font-size="12" fill="#64748b">55.7</text>
-<line x1="90" y1="208.00000000000006" x2="690" y2="208.00000000000006" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="212.00000000000006" text-anchor="end" font-size="12" fill="#64748b">83.5</text>
-<line x1="90" y1="134.0" x2="690" y2="134.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="138.0" text-anchor="end" font-size="12" fill="#64748b">111.3</text>
-<line x1="90" y1="60.0" x2="690" y2="60.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="64.0" text-anchor="end" font-size="12" fill="#64748b">139.2</text>
-<text x="25" y="245.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" transform="rotate(-90 25 245.0)">Latence moyenne du handshake (ms)</text>
-<text x="390.0" y="480" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">RTT Réseau injecté via tc netem (ms)</text>
-<line x1="90.0" y1="60" x2="90.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
-<text x="90.0" y="450" text-anchor="middle" font-size="12" fill="#64748b">0</text>
-<line x1="130.0" y1="60" x2="130.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
-<text x="130.0" y="450" text-anchor="middle" font-size="12" fill="#64748b">5</text>
-<line x1="290.0" y1="60" x2="290.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
-<text x="290.0" y="450" text-anchor="middle" font-size="12" fill="#64748b">25</text>
-<line x1="690.0" y1="60" x2="690.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
-<text x="690.0" y="450" text-anchor="middle" font-size="12" fill="#64748b">75</text>
-<line x1="90.0" y1="423.1" x2="90.0" y2="425.4" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="423.1" x2="93.0" y2="423.1" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="425.4" x2="93.0" y2="425.4" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="130.0" y1="404.8" x2="130.0" y2="407.9" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="404.8" x2="133.0" y2="404.8" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="407.9" x2="133.0" y2="407.9" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="290.0" y1="323.4" x2="290.0" y2="331.8" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="323.4" x2="293.0" y2="323.4" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="331.8" x2="293.0" y2="331.8" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="690.0" y1="118.9" x2="690.0" y2="140.0" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="118.9" x2="693.0" y2="118.9" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="140.0" x2="693.0" y2="140.0" stroke="#3b82f6" stroke-width="1.5" stroke-opacity="0.6"/>
-<polyline points="90.0,424.2 130.0,406.3 290.0,327.6 690.0,129.5" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
-<circle cx="90.0" cy="424.2" r="4.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="130.0" cy="406.3" r="4.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="290.0" cy="327.6" r="4.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="690.0" cy="129.5" r="4.5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5"/>
-<line x1="90.0" y1="420.6" x2="90.0" y2="422.9" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="420.6" x2="93.0" y2="420.6" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="422.9" x2="93.0" y2="422.9" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="130.0" y1="402.7" x2="130.0" y2="406.1" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="402.7" x2="133.0" y2="402.7" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="406.1" x2="133.0" y2="406.1" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="290.0" y1="321.5" x2="290.0" y2="327.3" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="321.5" x2="293.0" y2="321.5" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="327.3" x2="293.0" y2="327.3" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="690.0" y1="115.2" x2="690.0" y2="139.2" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="115.2" x2="693.0" y2="115.2" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="139.2" x2="693.0" y2="139.2" stroke="#6366f1" stroke-width="1.5" stroke-opacity="0.6"/>
-<polyline points="90.0,421.8 130.0,404.4 290.0,324.4 690.0,127.2" fill="none" stroke="#6366f1" stroke-width="2.5"/>
-<circle cx="90.0" cy="421.8" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="130.0" cy="404.4" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="290.0" cy="324.4" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="690.0" cy="127.2" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5"/>
-<line x1="90.0" y1="416.8" x2="90.0" y2="418.7" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="416.8" x2="93.0" y2="416.8" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="418.7" x2="93.0" y2="418.7" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="130.0" y1="397.8" x2="130.0" y2="401.4" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="397.8" x2="133.0" y2="397.8" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="401.4" x2="133.0" y2="401.4" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="290.0" y1="316.1" x2="290.0" y2="325.0" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="316.1" x2="293.0" y2="316.1" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="325.0" x2="293.0" y2="325.0" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="690.0" y1="109.7" x2="690.0" y2="131.1" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="109.7" x2="693.0" y2="109.7" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="131.1" x2="693.0" y2="131.1" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.6"/>
-<polyline points="90.0,417.7 130.0,399.6 290.0,320.5 690.0,120.4" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-<circle cx="90.0" cy="417.7" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="130.0" cy="399.6" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="290.0" cy="320.5" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="690.0" cy="120.4" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
-<line x1="90.0" y1="414.3" x2="90.0" y2="416.5" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="414.3" x2="93.0" y2="414.3" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="416.5" x2="93.0" y2="416.5" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="130.0" y1="396.1" x2="130.0" y2="399.4" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="396.1" x2="133.0" y2="396.1" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="399.4" x2="133.0" y2="399.4" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="290.0" y1="314.5" x2="290.0" y2="321.5" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="314.5" x2="293.0" y2="314.5" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="321.5" x2="293.0" y2="321.5" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="690.0" y1="108.3" x2="690.0" y2="133.4" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="108.3" x2="693.0" y2="108.3" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="133.4" x2="693.0" y2="133.4" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
-<polyline points="90.0,415.4 130.0,397.7 290.0,318.0 690.0,120.8" fill="none" stroke="#f97316" stroke-width="2.5"/>
-<circle cx="90.0" cy="415.4" r="4.5" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="130.0" cy="397.7" r="4.5" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="290.0" cy="318.0" r="4.5" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="690.0" cy="120.8" r="4.5" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
-<line x1="90.0" y1="419.0" x2="90.0" y2="421.0" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="419.0" x2="93.0" y2="419.0" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="87.0" y1="421.0" x2="93.0" y2="421.0" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="130.0" y1="401.2" x2="130.0" y2="404.3" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="401.2" x2="133.0" y2="401.2" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="127.0" y1="404.3" x2="133.0" y2="404.3" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="290.0" y1="316.9" x2="290.0" y2="326.2" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="316.9" x2="293.0" y2="316.9" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="287.0" y1="326.2" x2="293.0" y2="326.2" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="690.0" y1="112.1" x2="690.0" y2="131.8" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="112.1" x2="693.0" y2="112.1" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<line x1="687.0" y1="131.8" x2="693.0" y2="131.8" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-<polyline points="90.0,420.0 130.0,402.7 290.0,321.5 690.0,122.0" fill="none" stroke="#10b981" stroke-width="2.5"/>
-<circle cx="90.0" cy="420.0" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="130.0" cy="402.7" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="290.0" cy="321.5" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="690.0" cy="122.0" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
-<circle cx="716" cy="80" r="5" fill="#3b82f6"/>
-<text x="728" y="84" font-size="12" font-weight="bold" fill="#334155">X25519</text>
-<circle cx="716" cy="108" r="5" fill="#6366f1"/>
-<text x="728" y="112" font-size="12" font-weight="bold" fill="#334155">P-256</text>
-<circle cx="716" cy="136" r="5" fill="#ef4444"/>
-<text x="728" y="140" font-size="12" font-weight="bold" fill="#334155">X25519MLKEM768</text>
-<circle cx="716" cy="164" r="5" fill="#f97316"/>
-<text x="728" y="168" font-size="12" font-weight="bold" fill="#334155">SecP256r1MLKEM768</text>
-<circle cx="716" cy="192" r="5" fill="#10b981"/>
-<text x="728" y="196" font-size="12" font-weight="bold" fill="#334155">MLKEM768</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="Helvetica, Arial, sans-serif">
+<title>Latence du handshake (SYN → Finished client) selon le RTT</title>
+<rect width="860" height="470" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" font-weight="bold" fill="#191919">Latence du handshake (SYN → Finished client) selon le RTT</text>
+<text x="16" y="46" font-size="12" fill="#666666">Médiane et intervalle interquartile, 50 handshakes par point, sans perte, certificat ECDSA P-256.</text>
+<line x1="80.0" y1="400.0" x2="690.0" y2="400.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="404.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">0</text>
+<line x1="80.0" y1="336.0" x2="690.0" y2="336.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="340.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">100</text>
+<line x1="80.0" y1="272.0" x2="690.0" y2="272.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="276.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">200</text>
+<line x1="80.0" y1="208.0" x2="690.0" y2="208.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="212.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">300</text>
+<line x1="80.0" y1="144.0" x2="690.0" y2="144.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="148.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">400</text>
+<line x1="80.0" y1="80.0" x2="690.0" y2="80.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="84.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">500</text>
+<line x1="80.0" y1="400.0" x2="690.0" y2="400.0" stroke="#999999" stroke-width="1"/>
+<text x="32.0" y="240.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal" transform="rotate(-90 32.0 240.0)">latence (ms)</text>
+<text x="80.0" y="418.0" font-size="10" text-anchor="middle" fill="#666666" font-weight="normal">0</text>
+<text x="110.5" y="418.0" font-size="10" text-anchor="middle" fill="#666666" font-weight="normal">10</text>
+<text x="232.5" y="418.0" font-size="10" text-anchor="middle" fill="#666666" font-weight="normal">50</text>
+<text x="385.0" y="418.0" font-size="10" text-anchor="middle" fill="#666666" font-weight="normal">100</text>
+<text x="690.0" y="418.0" font-size="10" text-anchor="middle" fill="#666666" font-weight="normal">200</text>
+<text x="385.0" y="438.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">RTT ajouté par netem (ms)</text>
+<path d="M74.0,398.6 L104.5,385.4 L226.5,334.2 L379.0,270.1 L684.0,142.2" fill="none" stroke="#257de0" stroke-width="2"/>
+<line x1="74.0" y1="398.7" x2="74.0" y2="398.4" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="74.0" cy="398.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="104.5" y1="385.6" x2="104.5" y2="385.3" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="104.5" cy="385.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="226.5" y1="334.3" x2="226.5" y2="334.0" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="226.5" cy="334.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="379.0" y1="270.2" x2="379.0" y2="269.9" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="379.0" cy="270.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="684.0" y1="142.3" x2="684.0" y2="142.0" stroke="#257de0" stroke-width="1.5"/>
+<circle cx="684.0" cy="142.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="702.0" y="124.2" font-size="10" text-anchor="start" fill="#191919" font-weight="normal">X25519</text>
+<path d="M77.0,398.5 L107.5,385.3 L229.5,334.1 L382.0,270.1 L687.0,142.0" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="77.0" y1="398.6" x2="77.0" y2="398.4" stroke="#f47230" stroke-width="1.5"/>
+<rect x="72.5" y="394.0" width="9.0" height="9.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="107.5" y1="385.4" x2="107.5" y2="385.1" stroke="#f47230" stroke-width="1.5"/>
+<rect x="103.0" y="380.8" width="9.0" height="9.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="229.5" y1="334.2" x2="229.5" y2="333.9" stroke="#f47230" stroke-width="1.5"/>
+<rect x="225.0" y="329.6" width="9.0" height="9.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="382.0" y1="270.2" x2="382.0" y2="269.8" stroke="#f47230" stroke-width="1.5"/>
+<rect x="377.5" y="265.6" width="9.0" height="9.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="687.0" y1="142.2" x2="687.0" y2="141.9" stroke="#f47230" stroke-width="1.5"/>
+<rect x="682.5" y="137.5" width="9.0" height="9.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="702.0" y="135.0" font-size="10" text-anchor="start" fill="#191919" font-weight="normal">P-256</text>
+<path d="M80.0,398.3 L110.5,385.0 L232.5,333.8 L385.0,269.9 L690.0,141.7" fill="none" stroke="#00b894" stroke-width="2" stroke-dasharray="6,3"/>
+<line x1="80.0" y1="398.3" x2="80.0" y2="398.1" stroke="#00b894" stroke-width="1.5"/>
+<polygon points="80.0,392.8 85.5,398.3 80.0,403.8 74.5,398.3" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="110.5" y1="385.2" x2="110.5" y2="384.8" stroke="#00b894" stroke-width="1.5"/>
+<polygon points="110.5,379.5 116.0,385.0 110.5,390.5 105.0,385.0" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="232.5" y1="333.9" x2="232.5" y2="333.6" stroke="#00b894" stroke-width="1.5"/>
+<polygon points="232.5,328.3 238.0,333.8 232.5,339.3 227.0,333.8" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="385.0" y1="270.0" x2="385.0" y2="269.7" stroke="#00b894" stroke-width="1.5"/>
+<polygon points="385.0,264.4 390.5,269.9 385.0,275.4 379.5,269.9" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="690.0" y1="141.9" x2="690.0" y2="141.5" stroke="#00b894" stroke-width="1.5"/>
+<polygon points="690.0,136.2 695.5,141.7 690.0,147.2 684.5,141.7" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="702.0" y="145.7" font-size="10" text-anchor="start" fill="#191919" font-weight="normal">X25519MLKEM768</text>
+<path d="M83.0,398.2 L113.5,385.0 L235.5,333.7 L388.0,269.8 L693.0,141.7" fill="none" stroke="#f2a600" stroke-width="2" stroke-dasharray="6,3"/>
+<line x1="83.0" y1="398.3" x2="83.0" y2="398.0" stroke="#f2a600" stroke-width="1.5"/>
+<polygon points="83.0,392.7 88.5,402.7 77.5,402.7" fill="#f2a600" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="113.5" y1="385.1" x2="113.5" y2="384.8" stroke="#f2a600" stroke-width="1.5"/>
+<polygon points="113.5,379.5 119.0,389.5 108.0,389.5" fill="#f2a600" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="235.5" y1="333.9" x2="235.5" y2="333.6" stroke="#f2a600" stroke-width="1.5"/>
+<polygon points="235.5,328.2 241.0,338.2 230.0,338.2" fill="#f2a600" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="388.0" y1="269.9" x2="388.0" y2="269.7" stroke="#f2a600" stroke-width="1.5"/>
+<polygon points="388.0,264.3 393.5,274.3 382.5,274.3" fill="#f2a600" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="693.0" y1="141.9" x2="693.0" y2="141.6" stroke="#f2a600" stroke-width="1.5"/>
+<polygon points="693.0,136.2 698.5,146.2 687.5,146.2" fill="#f2a600" stroke="#ffffff" stroke-width="1.5"/>
+<text x="702.0" y="156.7" font-size="10" text-anchor="start" fill="#191919" font-weight="normal">SecP256r1MLKEM768</text>
+<path d="M86.0,398.5 L116.5,385.3 L238.5,334.0 L391.0,270.0 L696.0,142.0" fill="none" stroke="#ee7fac" stroke-width="2" stroke-dasharray="2,3"/>
+<line x1="86.0" y1="398.5" x2="86.0" y2="398.3" stroke="#ee7fac" stroke-width="1.5"/>
+<path d="M81.5,394.0L90.5,403.0M81.5,403.0L90.5,394.0" stroke="#ee7fac" stroke-width="2.5"/>
+<line x1="116.5" y1="385.4" x2="116.5" y2="385.2" stroke="#ee7fac" stroke-width="1.5"/>
+<path d="M112.0,380.8L121.0,389.8M112.0,389.8L121.0,380.8" stroke="#ee7fac" stroke-width="2.5"/>
+<line x1="238.5" y1="334.1" x2="238.5" y2="333.8" stroke="#ee7fac" stroke-width="1.5"/>
+<path d="M234.0,329.5L243.0,338.5M234.0,338.5L243.0,329.5" stroke="#ee7fac" stroke-width="2.5"/>
+<line x1="391.0" y1="270.1" x2="391.0" y2="269.8" stroke="#ee7fac" stroke-width="1.5"/>
+<path d="M386.5,265.5L395.5,274.5M386.5,274.5L395.5,265.5" stroke="#ee7fac" stroke-width="2.5"/>
+<line x1="696.0" y1="142.1" x2="696.0" y2="141.8" stroke="#ee7fac" stroke-width="1.5"/>
+<path d="M691.5,137.5L700.5,146.5M691.5,146.5L700.5,137.5" stroke="#ee7fac" stroke-width="2.5"/>
+<text x="702.0" y="168.0" font-size="10" text-anchor="start" fill="#191919" font-weight="normal">MLKEM768</text>
+<line x1="80.0" y1="448.0" x2="98.0" y2="448.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="89.0" cy="448.0" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="104.0" y="452.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">X25519</text>
+<line x1="153.6" y1="448.0" x2="171.6" y2="448.0" stroke="#f47230" stroke-width="2"/>
+<rect x="159.1" y="444.5" width="7.0" height="7.0" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="177.6" y="452.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">P-256</text>
+<line x1="220.6" y1="448.0" x2="238.6" y2="448.0" stroke="#00b894" stroke-width="2"/>
+<polygon points="229.6,443.5 234.1,448.0 229.6,452.5 225.1,448.0" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="244.6" y="452.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">X25519MLKEM768</text>
+<line x1="347.0" y1="448.0" x2="365.0" y2="448.0" stroke="#f2a600" stroke-width="2"/>
+<polygon points="356.0,443.5 360.5,451.5 351.5,451.5" fill="#f2a600" stroke="#ffffff" stroke-width="1.5"/>
+<text x="371.0" y="452.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">SecP256r1MLKEM768</text>
+<line x1="493.2" y1="448.0" x2="511.2" y2="448.0" stroke="#ee7fac" stroke-width="2"/>
+<path d="M498.7,444.5L505.7,451.5M498.7,451.5L505.7,444.5" stroke="#ee7fac" stroke-width="2.5"/>
+<text x="517.2" y="452.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">MLKEM768</text>
 </svg>

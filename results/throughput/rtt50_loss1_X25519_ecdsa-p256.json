@@ -1,0 +1,25 @@
+{
+ "group": "X25519",
+ "profile": "ecdsa-p256",
+ "condition": "rtt50_loss1",
+ "rtt_ms": 50.0,
+ "loss_pct": 1.0,
+ "check_output_group": "X25519",
+ "runs": [
+  {
+   "connections": 73,
+   "seconds": 11,
+   "handshakes_per_s": 6.64
+  },
+  {
+   "connections": 79,
+   "seconds": 11,
+   "handshakes_per_s": 7.18
+  },
+  {
+   "connections": 82,
+   "seconds": 11,
+   "handshakes_per_s": 7.45
+  }
+ ]
+}
