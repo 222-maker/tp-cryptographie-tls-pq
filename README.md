@@ -29,7 +29,7 @@ Conformément aux exigences du sujet 7, le travail est réparti équitablement e
 ---
 
 ### 🔸 Partie 2 : Scénarios de Dégradation, Repli et Étude Théorique 
-*Branche Git recommandée : `feature/degradation-et-theorie`*
+*Branche Git : `feature/degradation-et-theorie`*
 1. **Interopérabilité et Dégradation (7.3)** :
    - **Scénario HelloRetryRequest (HRR)** : Forcer un mismatch sur le premier `key_share` pour mesurer le surcoût de 1 RTT supplémentaire (captures `.pcap` à l'appui).
    - **Scénario Repli (Fallback)** : Valider le repli automatique vers un groupe classique face à un pair ou serveur ancien ne supportant que `X25519` ou `P-256`.
