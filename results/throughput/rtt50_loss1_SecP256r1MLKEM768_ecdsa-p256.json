@@ -1,0 +1,25 @@
+{
+ "group": "SecP256r1MLKEM768",
+ "profile": "ecdsa-p256",
+ "condition": "rtt50_loss1",
+ "rtt_ms": 50.0,
+ "loss_pct": 1.0,
+ "check_output_group": "SecP256r1MLKEM768",
+ "runs": [
+  {
+   "connections": 79,
+   "seconds": 11,
+   "handshakes_per_s": 7.18
+  },
+  {
+   "connections": 90,
+   "seconds": 11,
+   "handshakes_per_s": 8.18
+  },
+  {
+   "connections": 89,
+   "seconds": 11,
+   "handshakes_per_s": 8.09
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "group": "X25519MLKEM768",
+ "profile": "mldsa87",
+ "condition": "rtt0",
+ "rtt_ms": 0.0,
+ "loss_pct": 0.0,
+ "check_output_group": "X25519MLKEM768",
+ "runs": [
+  {
+   "connections": 2092,
+   "seconds": 11,
+   "handshakes_per_s": 190.18
+  },
+  {
+   "connections": 2250,
+   "seconds": 11,
+   "handshakes_per_s": 204.55
+  },
+  {
+   "connections": 2253,
+   "seconds": 11,
+   "handshakes_per_s": 204.82
+  }
+ ]
+}

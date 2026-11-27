@@ -1,108 +1,111 @@
-# Diagrammes de séquence TLS 1.3 : Classique vs Hybride Post-Quantique
+# Diagrammes de séquence TLS 1.3 : classique et hybride post-quantique
 
-Ce document présente les diagrammes de séquence du handshake TLS 1.3 selon les exigences de la section **7.1** et **7.2** du sujet.
+Ces diagrammes illustrent les parties **7.1** et **7.2** du sujet. Toutes les tailles indiquées sont celles **mesurées** sur le fil par le banc (captures tshark, campagne du 27/11/2026, OpenSSL 3.5.9, MTU 1500 donc MSS 1460 octets). Les valeurs viennent de `results/summary_sizes.csv` et `results/summary_certs.csv`.
+
+Le certificat serveur utilisé dans les deux premiers diagrammes est une chaîne ECDSA P-256 (feuille + intermédiaire, 1 017 octets en DER).
 
 ---
 
-## 1. Handshake TLS 1.3 Classique (Groupe X25519)
+## 1. Handshake TLS 1.3 classique (groupe X25519)
 
-Dans une configuration classique avec le groupe `X25519`, la clé publique du client ne fait que 32 octets. L'intégralité du message `ClientHello` tient confortablement dans un seul segment TCP (MSS standard ~1460 octets sur Ethernet MTU 1500).
+Le client n'envoie qu'une clé publique X25519 de 32 octets. Tout le handshake tient en **2 269 octets** sur le fil, et le vol du serveur tient dans **un seul segment TCP**.
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Client as Client TLS 1.3
-    participant Reseau as Réseau (MTU 1500 / MSS 1460)
-    participant Server as Serveur OpenSSL 3.5
+    participant C as Client (s_client)
+    participant S as Serveur (s_server)
 
-    Note over Client,Server: Établissement TCP (1 RTT)
-    Client->>Server: [TCP] SYN
-    Server->>Client: [TCP] SYN + ACK
-    Client->>Server: [TCP] ACK
+    Note over C,S: Établissement TCP : 1 RTT
+    C->>S: SYN
+    S->>C: SYN + ACK
+    C->>S: ACK
 
-    Note over Client,Server: Handshake TLS 1.3 (1 RTT)
-    Note over Client: Génération clé éphémère X25519 (32 o)<br/>Taille ClientHello: ~312 octets
-    Client->>Server: [1 Segment TCP] ClientHello (KeyShare: X25519)
-
-    Note over Server: Négociation groupe X25519<br/>Génération clé éphémère serveur (32 o)<br/>Calcul Secret Partagé ECDH (32 o)
-    Server->>Client: [TCP Segment 1] ServerHello (KeyShare: X25519)
-    Server->>Client: [TCP Segment 2] EncryptedExtensions, Certificate (ECDSA P-256), CertificateVerify, Finished
-
-    Note over Client: Vérification certificat & Finished<br/>Dérivation des clés de session (HKDF)
-    Client->>Server: [TCP] Finished
-    Client->>Server: [Données Applicatives Chiffrées] HTTP GET /
-
-    Server->>Client: [Données Applicatives Chiffrées] HTTP 200 OK
+    Note over C,S: Handshake TLS 1.3 : 1 RTT
+    C->>S: ClientHello : 231 o, 1 segment<br/>key_share X25519 (32 o)
+    Note over S: ECDH X25519, signature ECDSA
+    S->>C: 1 segment, 1 409 o : ServerHello (122 o)<br/>+ EncryptedExtensions, Certificate,<br/>CertificateVerify, Finished
+    Note over C: ECDH X25519, vérification de la chaîne<br/>et du Finished, dérivation des clés
+    C->>S: Finished
+    Note over C,S: Données applicatives chiffrées
 ```
 
 ---
 
-## 2. Handshake TLS 1.3 Hybride Post-Quantique (Groupe X25519MLKEM768)
+## 2. Handshake TLS 1.3 hybride (groupe X25519MLKEM768)
 
-Dans la configuration hybride recommandée par l'ANSSI et activée par défaut dans OpenSSL 3.5 (`X25519MLKEM768`), le client envoie à la fois sa clé publique X25519 (32 octets) et sa clé publique ML-KEM-768 (1184 octets), soit un KeyShare de **1216 octets**.
-Le message `ClientHello` total dépasse alors **1500 octets** et **doit être fragmenté en 2 segments TCP** avant d'arriver au serveur.
+Le client envoie sa clé ML-KEM-768 (1 184 o) et sa clé X25519 (32 o), soit un key_share de 1 216 octets. Le serveur répond avec le chiffré ML-KEM-768 (1 088 o) et sa clé X25519 (32 o), soit 1 120 octets.
+
+- Avec **un seul** key_share proposé, le ClientHello fait **1 407 octets** et tient encore dans un segment.
+- Avec la configuration **par défaut d'OpenSSL 3.5**, le client propose deux key_share (X25519MLKEM768 et X25519). Le ClientHello monte alors à **1 465 octets**, dépasse le MSS et part en **2 segments**.
+- Le vol du serveur passe de 1 à **2 segments** (2 481 octets). Le handshake complet double, à **4 649 octets**.
+
+Le nombre d'allers-retours ne change pas : la fragmentation reste à l'intérieur de la fenêtre de congestion initiale (10 segments).
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Client as Client TLS 1.3 Hybride
-    participant Middlebox as Équipement Réseau (Firewall / Middlebox)
-    participant Server as Serveur OpenSSL 3.5 Hybride
+    participant C as Client (s_client)
+    participant S as Serveur (s_server)
 
-    Note over Client,Server: Établissement TCP (1 RTT)
-    Client->>Server: [TCP] SYN
-    Server->>Client: [TCP] SYN + ACK
-    Client->>Server: [TCP] ACK
+    Note over C,S: Établissement TCP : 1 RTT
+    C->>S: SYN
+    S->>C: SYN + ACK
+    C->>S: ACK
 
-    Note over Client: Clé X25519 (32 o) + Clé ML-KEM-768 (1184 o)<br/>Taille ClientHello: ~1548 octets (> MSS 1460)
-    Note over Client,Middlebox: Fragmentation TCP en 2 segments
-    Client->>Middlebox: [TCP Segment 1 - 1460 o] ClientHello (Partie 1)
-    Client->>Middlebox: [TCP Segment 2 - ~150 o] ClientHello (Partie 2)
-    Middlebox->>Server: Réassemblage et transmission à s_server
-
-    Note over Server: Calcul Secret X25519 + Encapsulation ML-KEM-768<br/>Ciphertext ML-KEM-768: 1088 octets<br/>KeyShare ServerHello: 1120 octets
-    Server->>Client: [TCP Segment 1] ServerHello (KeyShare Hybride ~1238 octets)
-    Server->>Client: [TCP Segment 2 & 3] EncryptedExtensions, Certificate, Finished
-
-    Note over Client: Décapsulation ML-KEM-768 + Calcul X25519<br/>Key Schedule: SharedSecret = ss_x25519 || ss_mlkem
-    Client->>Server: [TCP] Finished
-    Client->>Server: [Données Applicatives Chiffrées] HTTP GET /
-    Server->>Client: [Données Applicatives Chiffrées] HTTP 200 OK
+    Note over C,S: Handshake TLS 1.3 : 1 RTT
+    Note over C: Génération des clés X25519 et ML-KEM-768
+    C->>S: ClientHello : 1 407 o, 1 segment<br/>(1 465 o en 2 segments avec la config par défaut)<br/>key_share X25519MLKEM768 (1 216 o)
+    Note over S: Encapsulation ML-KEM-768 + ECDH X25519<br/>signature ECDSA
+    S->>C: Segment 1 : ServerHello (1 210 o)<br/>key_share hybride (1 120 o)
+    S->>C: Segment 2 : EncryptedExtensions, Certificate,<br/>CertificateVerify, Finished (vol total 2 481 o)
+    Note over C: Décapsulation ML-KEM-768 + ECDH X25519<br/>vérification, dérivation des clés
+    C->>S: Finished
+    Note over C,S: Données applicatives chiffrées
 ```
 
 ---
 
-## 3. Schéma du Key Schedule Hybride (Combiner KEM + ECDH)
+## 3. Chaîne de certificats ML-DSA : le RTT supplémentaire
 
-Le draft IETF `draft-ietf-tls-hybrid-design` spécifie l'injection conjointe des deux secrets partagés dans le `Early Secret` de TLS 1.3 :
+L'échange de clé hybride ne coûte pas d'aller-retour. Les certificats post-quantiques, eux, si. Avec ML-DSA-65, la chaîne envoyée fait 11 257 octets et le vol du serveur **15 959 octets, soit 12 segments**. Cela dépasse la fenêtre de congestion initiale de 10 segments : le serveur doit attendre l'acquittement du client avant d'envoyer la fin de son vol.
+
+Mesuré à RTT 50 ms (groupe X25519MLKEM768) : **103 ms** avec ECDSA P-256 ou ML-DSA-44 (9 segments), **153 ms** avec ML-DSA-65 et **155 ms** avec ML-DSA-87 (15 à 17 segments). Le diagramme est schématique : le découpage exact des messages entre segments varie.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Serveur (chaîne ML-DSA-65)
+
+    Note over C,S: TCP établi (1 RTT)
+    C->>S: ClientHello (X25519MLKEM768)
+    S->>C: Segments 1 à 10 : ServerHello, EncryptedExtensions,<br/>début de Certificate
+    Note over S: Fenêtre initiale (10 segments) épuisée :<br/>attente de l'ACK du client
+    C->>S: ACK
+    Note over C,S: +1 RTT
+    S->>C: Segments 11 et 12 : fin de Certificate,<br/>CertificateVerify, Finished
+    C->>S: Finished
+```
+
+---
+
+## 4. Combinaison des secrets dans le key schedule
+
+Dans un groupe hybride, les deux secrets partagés sont **concaténés** puis utilisés comme entrée unique de l'échange de clé du key schedule de TLS 1.3 (draft-ietf-tls-ecdhe-mlkem). Pour `X25519MLKEM768`, l'ordre est `ss_mlkem || ss_x25519` (64 octets).
 
 ```text
-       +-----------------------+     +--------------------------+
-       | Secret X25519 (32 o)  |     | Secret ML-KEM-768 (32 o) |
-       +-----------------------+     +--------------------------+
-                   \                             /
-                    \                           /
-                     +-------------------------+
-                     |  Concaténation directe  |
-                     |  Shared_Secret = s1||s2 | (64 octets)
-                     +-------------------------+
-                                  |
-                                  v
-                +----------------------------------+
-                |     HKDF-Extract(salt, IKM)      |
-                |   IKM = ss_x25519 || ss_mlkem   |
-                +----------------------------------+
-                                  |
-                                  v
-                    +---------------------------+
-                    |      Handshake Secret     |
-                    +---------------------------+
-                                  |
-                    +-------------+-------------+
-                    |                           |
-                    v                           v
-        [client_handshake_key]      [server_handshake_key]
+   ss_ML-KEM-768 (32 o)        ss_X25519 (32 o)
+            \                       /
+             +---- concaténation --+
+                        |
+                        v   (64 o, à la place du secret ECDHE)
+  Derive-Secret(Early Secret, "derived") --salt--> HKDF-Extract
+                        |
+                        v
+                 Handshake Secret
+                  /            \
+   client_handshake_traffic   server_handshake_traffic
 ```
 
-**Propriété de sécurité fondamentale :**
-Grâce aux propriétés pseudo-aléatoires de la fonction d'extraction HKDF, la clé résultante `Handshake Secret` reste cryptographiquement sûre dès lors qu'**au moins un** des deux secrets ($ss_{x25519}$ ou $ss_{mlkem}$) demeure inviolé par l'attaquant.
+Le secret de handshake reste sûr tant qu'**au moins un** des deux secrets n'est pas connu de l'attaquant. L'analyse détaillée du key schedule relève de la partie 7.4.

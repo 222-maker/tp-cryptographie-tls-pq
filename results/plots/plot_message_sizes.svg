@@ -1,47 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 480" width="100%" height="100%" style="font-family: Arial, sans-serif; background-color: #ffffff;">
-<text x="425.0" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">Taille des messages TLS 1.3 : ClientHello & ServerHello vs MTU (1500)</text>
-<line x1="90" y1="400.0" x2="810" y2="400.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="404.0" text-anchor="end" font-size="12" fill="#64748b">0</text>
-<line x1="90" y1="332.0" x2="810" y2="332.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="336.0" text-anchor="end" font-size="12" fill="#64748b">363</text>
-<line x1="90" y1="264.0" x2="810" y2="264.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="268.0" text-anchor="end" font-size="12" fill="#64748b">726</text>
-<line x1="90" y1="196.0" x2="810" y2="196.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="200.0" text-anchor="end" font-size="12" fill="#64748b">1090</text>
-<line x1="90" y1="128.0" x2="810" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="132.0" text-anchor="end" font-size="12" fill="#64748b">1453</text>
-<line x1="90" y1="59.99999999999994" x2="810" y2="59.99999999999994" stroke="#e2e8f0" stroke-width="1"/>
-<text x="78" y="63.99999999999994" text-anchor="end" font-size="12" fill="#64748b">1817</text>
-<text x="25" y="230.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" transform="rotate(-90 25 230.0)">Taille en octets</text>
-<line x1="90" y1="126.80242157402307" x2="810" y2="126.80242157402307" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
-<text x="800" y="120.80242157402307" text-anchor="end" font-size="12" font-weight="bold" fill="#dc2626">Seuil MSS TCP usuel (~1460 octets)</text>
-<rect x="111.6" y="341.6" width="45.4" height="58.4" fill="#2563eb" rx="3"/>
-<text x="134.3" y="335.6" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">312</text>
-<rect x="162.0" y="377.2" width="45.4" height="22.8" fill="#059669" rx="3"/>
-<text x="184.7" y="371.2" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">122</text>
-<text x="162.0" y="425" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">X25519</text>
-<rect x="255.6" y="335.6" width="45.4" height="64.4" fill="#2563eb" rx="3"/>
-<text x="278.3" y="329.6" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">344</text>
-<rect x="306.0" y="371.2" width="45.4" height="28.8" fill="#059669" rx="3"/>
-<text x="328.7" y="365.2" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">154</text>
-<text x="306.0" y="425" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">P-256</text>
-<rect x="399.6" y="110.3" width="45.4" height="289.7" fill="#2563eb" rx="3"/>
-<text x="422.3" y="104.3" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">1548</text>
-<rect x="450.0" y="168.3" width="45.4" height="231.7" fill="#059669" rx="3"/>
-<text x="472.7" y="162.3" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">1238</text>
-<text x="450.0" y="425" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">X25519MLKEM768</text>
-<rect x="543.6" y="104.3" width="45.4" height="295.7" fill="#2563eb" rx="3"/>
-<text x="566.3" y="98.3" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">1580</text>
-<rect x="594.0" y="162.4" width="45.4" height="237.6" fill="#059669" rx="3"/>
-<text x="616.7" y="156.4" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">1270</text>
-<text x="594.0" y="425" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">SecP256r1MLKEM768</text>
-<rect x="687.6" y="116.3" width="45.4" height="283.7" fill="#2563eb" rx="3"/>
-<text x="710.3" y="110.3" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">1516</text>
-<rect x="738.0" y="174.3" width="45.4" height="225.7" fill="#059669" rx="3"/>
-<text x="760.7" y="168.3" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">1206</text>
-<text x="738.0" y="425" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">MLKEM768</text>
-<rect x="110" y="455" width="16" height="12" fill="#2563eb" rx="2"/>
-<text x="132" y="465" font-size="12" fill="#334155">ClientHello (octets)</text>
-<rect x="270" y="455" width="16" height="12" fill="#059669" rx="2"/>
-<text x="292" y="465" font-size="12" fill="#334155">ServerHello (octets)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="Helvetica, Arial, sans-serif">
+<title>Taille du ClientHello et du ServerHello</title>
+<rect width="860" height="440" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" font-weight="bold" fill="#191919">Taille du ClientHello et du ServerHello</text>
+<text x="16" y="46" font-size="12" fill="#666666">Message handshake, en-tête inclus. Ligne : MSS TCP (1460 o) au-delà duquel le ClientHello occupe 2 segments.</text>
+<line x1="80.0" y1="360.0" x2="830.0" y2="360.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="364.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">0</text>
+<line x1="80.0" y1="304.0" x2="830.0" y2="304.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="308.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">600</text>
+<line x1="80.0" y1="248.0" x2="830.0" y2="248.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="252.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">1200</text>
+<line x1="80.0" y1="192.0" x2="830.0" y2="192.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="196.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">1800</text>
+<line x1="80.0" y1="136.0" x2="830.0" y2="136.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="140.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">2400</text>
+<line x1="80.0" y1="80.0" x2="830.0" y2="80.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="72.0" y="84.0" font-size="10" text-anchor="end" fill="#666666" font-weight="normal">3000</text>
+<line x1="80.0" y1="360.0" x2="830.0" y2="360.0" stroke="#999999" stroke-width="1"/>
+<text x="32.0" y="220.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal" transform="rotate(-90 32.0 220.0)">octets</text>
+<path d="M94.4,360.0V342.4Q94.4,338.4 98.4,338.4H128.6Q132.6,338.4 132.6,342.4V360.0Z" fill="#257de0"/>
+<text x="113.5" y="333.4" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">231</text>
+<path d="M134.6,360.0V352.6Q134.6,348.6 138.6,348.6H168.8Q172.8,348.6 172.8,352.6V360.0Z" fill="#f47230"/>
+<text x="153.7" y="343.6" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">122</text>
+<text x="133.6" y="378.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">X25519</text>
+<path d="M201.5,360.0V339.4Q201.5,335.4 205.5,335.4H235.7Q239.7,335.4 239.7,339.4V360.0Z" fill="#257de0"/>
+<text x="220.6" y="330.4" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">264</text>
+<path d="M241.7,360.0V349.5Q241.7,345.5 245.7,345.5H275.9Q279.9,345.5 279.9,349.5V360.0Z" fill="#f47230"/>
+<text x="260.8" y="340.5" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">155</text>
+<text x="240.7" y="378.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">P-256</text>
+<path d="M308.7,360.0V232.7Q308.7,228.7 312.7,228.7H342.9Q346.9,228.7 346.9,232.7V360.0Z" fill="#257de0"/>
+<text x="327.8" y="223.7" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1407</text>
+<path d="M348.9,360.0V251.1Q348.9,247.1 352.9,247.1H383.0Q387.0,247.1 387.0,251.1V360.0Z" fill="#f47230"/>
+<text x="367.9" y="242.1" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1210</text>
+<text x="347.9" y="378.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">X25519MLKEM768</text>
+<path d="M415.8,360.0V229.6Q415.8,225.6 419.8,225.6H450.0Q454.0,225.6 454.0,229.6V360.0Z" fill="#257de0"/>
+<text x="434.9" y="220.6" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1440</text>
+<path d="M456.0,360.0V248.0Q456.0,244.0 460.0,244.0H490.2Q494.2,244.0 494.2,248.0V360.0Z" fill="#f47230"/>
+<text x="475.1" y="239.0" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1243</text>
+<text x="455.0" y="378.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">P256MLKEM768</text>
+<path d="M523.0,360.0V235.7Q523.0,231.7 527.0,231.7H557.1Q561.1,231.7 561.1,235.7V360.0Z" fill="#257de0"/>
+<text x="542.1" y="226.7" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1375</text>
+<path d="M563.1,360.0V254.1Q563.1,250.1 567.1,250.1H597.3Q601.3,250.1 601.3,254.1V360.0Z" fill="#f47230"/>
+<text x="582.2" y="245.1" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1178</text>
+<text x="562.1" y="378.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">MLKEM768</text>
+<path d="M630.1,360.0V111.3Q630.1,107.3 634.1,107.3H664.3Q668.3,107.3 668.3,111.3V360.0Z" fill="#257de0"/>
+<text x="649.2" y="102.3" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">2708</text>
+<path d="M670.3,360.0V251.1Q670.3,247.1 674.3,247.1H704.5Q708.5,247.1 708.5,251.1V360.0Z" fill="#f47230"/>
+<text x="689.4" y="242.1" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1210</text>
+<text x="669.3" y="378.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">3 key_share</text>
+<path d="M737.2,360.0V227.3Q737.2,223.3 741.2,223.3H771.4Q775.4,223.3 775.4,227.3V360.0Z" fill="#257de0"/>
+<text x="756.3" y="218.3" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1465</text>
+<path d="M777.4,360.0V251.1Q777.4,247.1 781.4,247.1H811.6Q815.6,247.1 815.6,251.1V360.0Z" fill="#f47230"/>
+<text x="796.5" y="242.1" font-size="10" text-anchor="middle" fill="#191919" font-weight="normal">1210</text>
+<text x="776.4" y="378.0" font-size="11" text-anchor="middle" fill="#191919" font-weight="normal">défaut OpenSSL</text>
+<line x1="80.0" y1="223.7" x2="830.0" y2="223.7" stroke="#ec4647" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="84.0" y="218.7" font-size="10" text-anchor="start" fill="#191919" font-weight="normal">MSS 1460 o</text>
+<line x1="80.0" y1="414.0" x2="98.0" y2="414.0" stroke="#257de0" stroke-width="2"/>
+<text x="104.0" y="418.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">ClientHello</text>
+<line x1="186.6" y1="414.0" x2="204.6" y2="414.0" stroke="#f47230" stroke-width="2"/>
+<text x="210.6" y="418.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">ServerHello</text>
 </svg>

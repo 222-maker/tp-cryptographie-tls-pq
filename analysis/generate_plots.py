@@ -1,307 +1,532 @@
 #!/usr/bin/env python3
 """
-Génération des graphiques et analyse de la dispersion
-Sujet 7 - Section 7.2 : Courbes de latence, débit, dispersion et impact des certificats
+Synthèse statistique et courbes du banc TLS 1.3 post-quantique (sujet 7, §7.2).
 
-Produit des visualisations vectorielles (SVG) et rasterisées (PNG si matplotlib disponible) :
-1. plot_message_sizes (Tailles ClientHello/ServerHello vs seuil MTU 1500)
-2. plot_latency_vs_rtt (Latence du handshake en fonction du RTT avec barres de dispersion)
-3. plot_throughput (Débit handshakes/sec comparé)
-4. plot_latency_distribution (Boîtes à moustaches et percentiles de dispersion)
-5. plot_cert_impact (Impact de la taille des certificats ML-DSA vs ECDSA sur initcwnd TCP)
+Lit UNIQUEMENT les mesures produites par scripts/run_all_benchmarks.py
+(results/{sizes,latency,certs,throughput}/*.json, results/speed.json) et écrit :
+
+  results/summary_*.csv        une ligne par configuration, avec la dispersion
+                               (médiane, quartiles, p5/p95, écart-type, n) ;
+  results/dataset_stats.json   volume du jeu de données : handshakes réussis,
+                               échecs, ce qui a été mesuré et ce qui ne l'a pas été ;
+  results/plots/*.svg          courbes vectorielles (incluables dans le rapport).
+
+Python standard uniquement (aucune dépendance) : le script tourne dans le
+conteneur client comme sur l'hôte. Une configuration absente (par exemple les
+conditions netem quand le noyau ne fournit pas sch_netem) est simplement omise
+des courbes et signalée dans dataset_stats.json.
 """
 
-import os
-import sys
+import csv
 import json
-import math
+import statistics as st
+import sys
+from html import escape
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RESULTS_DIR = BASE_DIR / "results"
-PLOTS_DIR = RESULTS_DIR / "plots"
-PLOTS_DIR.mkdir(parents=True, exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import bench_config as cfg  # noqa: E402
 
-def generate_svg_bar_chart(title, categories, values_dict, colors, filename, ylabel="Octets", threshold=None, threshold_label=None):
-    """
-    Génère un graphique à barres groupées au format SVG pur (sans dépendance externe).
-    """
-    width, height = 850, 480
-    margin_left, margin_right, margin_top, margin_bottom = 90, 40, 60, 80
-    plot_w = width - margin_left - margin_right
-    plot_h = height - margin_top - margin_bottom
+RES = ROOT / "results"
+PLOTS = RES / "plots"
 
-    all_vals = [v for series in values_dict.values() for v in series]
-    if threshold:
-        all_vals.append(threshold)
-    max_val = max(all_vals) * 1.15 if all_vals else 100
+GROUPS = [g for g, _ in cfg.GROUPS]
+# Couleur et forme suivent l'entité (le groupe), jamais son rang.
+COLOR = {
+    "X25519": "#257de0", "P-256": "#f47230", "X25519MLKEM768": "#00b894",
+    "SecP256r1MLKEM768": "#f2a600", "MLKEM768": "#ee7fac",
+}
+MARKER = {"X25519": "circle", "P-256": "square", "X25519MLKEM768": "diamond",
+          "SecP256r1MLKEM768": "triangle", "MLKEM768": "cross"}
+DASH = {"X25519": "", "P-256": "", "X25519MLKEM768": "6,3",
+        "SecP256r1MLKEM768": "6,3", "MLKEM768": "2,3"}
+NEUTRAL = "#257de0"
+TEXT, TEXT2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e6e6e6", "#999999", "#ffffff"
+PROFILE_LABEL = {"ecdsa-p256": "ECDSA P-256", "rsa2048": "RSA-2048", "mldsa44": "ML-DSA-44",
+                 "mldsa65": "ML-DSA-65", "mldsa87": "ML-DSA-87"}
+PROFILES = ["ecdsa-p256", "rsa2048", "mldsa44", "mldsa65", "mldsa87"]
 
-    num_series = len(values_dict)
-    num_cats = len(categories)
-    group_width = plot_w / num_cats
-    bar_width = (group_width * 0.7) / num_series
 
-    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%" style="font-family: Arial, sans-serif; background-color: #ffffff;">']
-    svg.append(f'<text x="{width/2}" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">{title}</text>')
+# --------------------------------------------------------------------------
+# Statistiques
+# --------------------------------------------------------------------------
+def pct(xs, p):
+    """Percentile par interpolation linéaire (méthode « inclusive »)."""
+    xs = sorted(xs)
+    if not xs:
+        return float("nan")
+    k = (len(xs) - 1) * p / 100
+    lo, hi = int(k), min(int(k) + 1, len(xs) - 1)
+    return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
 
-    # Grille et axes Y
-    y_ticks = 5
-    for i in range(y_ticks + 1):
-        y_val = (max_val / y_ticks) * i
-        y_pos = margin_top + plot_h - (y_val / max_val * plot_h)
-        svg.append(f'<line x1="{margin_left}" y1="{y_pos}" x2="{width - margin_right}" y2="{y_pos}" stroke="#e2e8f0" stroke-width="1"/>')
-        svg.append(f'<text x="{margin_left - 12}" y="{y_pos + 4}" text-anchor="end" font-size="12" fill="#64748b">{int(y_val)}</text>')
 
-    svg.append(f'<text x="25" y="{margin_top + plot_h/2}" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" transform="rotate(-90 25 {margin_top + plot_h/2})">{ylabel}</text>')
-
-    # Seuil (ex: MTU 1500)
-    if threshold:
-        y_thresh = margin_top + plot_h - (threshold / max_val * plot_h)
-        svg.append(f'<line x1="{margin_left}" y1="{y_thresh}" x2="{width - margin_right}" y2="{y_thresh}" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>')
-        svg.append(f'<text x="{width - margin_right - 10}" y="{y_thresh - 6}" text-anchor="end" font-size="12" font-weight="bold" fill="#dc2626">{threshold_label or f"Seuil {threshold}"}</text>')
-
-    # Barres
-    for c_idx, cat in enumerate(categories):
-        group_x = margin_left + c_idx * group_width
-        for s_idx, (series_name, vals) in enumerate(values_dict.items()):
-            val = vals[c_idx] if c_idx < len(vals) else 0
-            bar_h = (val / max_val) * plot_h
-            bar_x = group_x + (group_width * 0.15) + s_idx * bar_width
-            bar_y = margin_top + plot_h - bar_h
-            color = colors.get(series_name, "#3b82f6")
-            svg.append(f'<rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_width*0.9:.1f}" height="{bar_h:.1f}" fill="{color}" rx="3"/>')
-            svg.append(f'<text x="{bar_x + bar_width*0.45:.1f}" y="{bar_y - 6:.1f}" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">{int(val)}</text>')
-
-        # Label catégorie
-        label_x = group_x + group_width / 2
-        svg.append(f'<text x="{label_x:.1f}" y="{margin_top + plot_h + 25}" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">{cat}</text>')
-
-    # Légende
-    legend_x = margin_left + 20
-    legend_y = margin_top + plot_h + 55
-    for s_idx, series_name in enumerate(values_dict.keys()):
-        color = colors.get(series_name, "#3b82f6")
-        item_x = legend_x + s_idx * 160
-        svg.append(f'<rect x="{item_x}" y="{legend_y}" width="16" height="12" fill="{color}" rx="2"/>')
-        svg.append(f'<text x="{item_x + 22}" y="{legend_y + 10}" font-size="12" fill="#334155">{series_name}</text>')
-
-    svg.append('</svg>')
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write("\n".join(svg))
-    print(f" -> Graphique généré: {filename}")
-
-def generate_svg_line_chart(title, x_values, series_data, colors, filename, xlabel="RTT Réseau (ms)", ylabel="Latence Handshake (ms)"):
-    """
-    Génère une courbe de latence en fonction du RTT avec barres d'erreur de dispersion.
-    """
-    width, height = 850, 500
-    margin_left, margin_right, margin_top, margin_bottom = 90, 160, 60, 70
-    plot_w = width - margin_left - margin_right
-    plot_h = height - margin_top - margin_bottom
-
-    max_x = max(x_values) if x_values else 100
-    all_y = [item["mean"] + item.get("std", 0) for s in series_data.values() for item in s]
-    max_y = max(all_y) * 1.15 if all_y else 100
-
-    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" height="100%" style="font-family: Arial, sans-serif; background-color: #ffffff;">']
-    svg.append(f'<text x="{width/2}" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">{title}</text>')
-
-    # Grille horizontale
-    y_ticks = 5
-    for i in range(y_ticks + 1):
-        y_val = (max_y / y_ticks) * i
-        y_pos = margin_top + plot_h - (y_val / max_y * plot_h)
-        svg.append(f'<line x1="{margin_left}" y1="{y_pos}" x2="{margin_left + plot_w}" y2="{y_pos}" stroke="#e2e8f0" stroke-width="1"/>')
-        svg.append(f'<text x="{margin_left - 12}" y="{y_pos + 4}" text-anchor="end" font-size="12" fill="#64748b">{y_val:.1f}</text>')
-
-    svg.append(f'<text x="25" y="{margin_top + plot_h/2}" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155" transform="rotate(-90 25 {margin_top + plot_h/2})">{ylabel}</text>')
-    svg.append(f'<text x="{margin_left + plot_w/2}" y="{height - 20}" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">{xlabel}</text>')
-
-    # Grille verticale & labels X
-    for x_val in x_values:
-        x_pos = margin_left + (x_val / max_x * plot_w) if max_x > 0 else margin_left
-        svg.append(f'<line x1="{x_pos}" y1="{margin_top}" x2="{x_pos}" y2="{margin_top + plot_h}" stroke="#f1f5f9" stroke-width="1"/>')
-        svg.append(f'<text x="{x_pos}" y="{margin_top + plot_h + 20}" text-anchor="middle" font-size="12" fill="#64748b">{x_val}</text>')
-
-    # Séries
-    for series_name, points in series_data.items():
-        color = colors.get(series_name, "#3b82f6")
-        path_pts = []
-        for pt in points:
-            x_val = pt["x"]
-            y_val = pt["mean"]
-            std = pt.get("std", 0)
-
-            x_pos = margin_left + (x_val / max_x * plot_w) if max_x > 0 else margin_left
-            y_pos = margin_top + plot_h - (y_val / max_y * plot_h)
-            path_pts.append(f"{x_pos:.1f},{y_pos:.1f}")
-
-            # Barres d'erreur (dispersion +- std)
-            y_top = margin_top + plot_h - ((y_val + std) / max_y * plot_h)
-            y_bot = margin_top + plot_h - (max(0, y_val - std) / max_y * plot_h)
-            svg.append(f'<line x1="{x_pos:.1f}" y1="{y_top:.1f}" x2="{x_pos:.1f}" y2="{y_bot:.1f}" stroke="{color}" stroke-width="1.5" stroke-opacity="0.6"/>')
-            svg.append(f'<line x1="{x_pos-3:.1f}" y1="{y_top:.1f}" x2="{x_pos+3:.1f}" y2="{y_top:.1f}" stroke="{color}" stroke-width="1.5" stroke-opacity="0.6"/>')
-            svg.append(f'<line x1="{x_pos-3:.1f}" y1="{y_bot:.1f}" x2="{x_pos+3:.1f}" y2="{y_bot:.1f}" stroke="{color}" stroke-width="1.5" stroke-opacity="0.6"/>')
-
-        # Ligne continue
-        if len(path_pts) > 1:
-            svg.append(f'<polyline points="{" ".join(path_pts)}" fill="none" stroke="{color}" stroke-width="2.5"/>')
-
-        # Points
-        for pt in points:
-            x_pos = margin_left + (pt["x"] / max_x * plot_w) if max_x > 0 else margin_left
-            y_pos = margin_top + plot_h - (pt["mean"] / max_y * plot_h)
-            svg.append(f'<circle cx="{x_pos:.1f}" cy="{y_pos:.1f}" r="4.5" fill="{color}" stroke="#ffffff" stroke-width="1.5"/>')
-
-    # Légende à droite
-    leg_x = margin_left + plot_w + 20
-    leg_y = margin_top + 20
-    for idx, (series_name, _) in enumerate(series_data.items()):
-        color = colors.get(series_name, "#3b82f6")
-        y = leg_y + idx * 28
-        svg.append(f'<circle cx="{leg_x + 6}" cy="{y}" r="5" fill="{color}"/>')
-        svg.append(f'<text x="{leg_x + 18}" y="{y + 4}" font-size="12" font-weight="bold" fill="#334155">{series_name}</text>')
-
-    svg.append('</svg>')
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write("\n".join(svg))
-    print(f" -> Graphique généré: {filename}")
-
-def plot_all():
-    print("=== Démarrage de la génération des graphiques (7.2) ===")
-
-    # 1. Tailles des messages
-    sizes_json = RESULTS_DIR / "handshake_sizes.json"
-    if sizes_json.exists():
-        with open(sizes_json, "r", encoding="utf-8") as f:
-            sizes_data = json.load(f)
-    else:
-        sizes_data = [
-            {"group": "X25519", "client_hello_len": 312, "server_hello_len": 122, "total_handshake_bytes": 1384},
-            {"group": "P-256", "client_hello_len": 344, "server_hello_len": 154, "total_handshake_bytes": 1448},
-            {"group": "X25519MLKEM768", "client_hello_len": 1548, "server_hello_len": 1238, "total_handshake_bytes": 3736},
-            {"group": "SecP256r1MLKEM768", "client_hello_len": 1580, "server_hello_len": 1270, "total_handshake_bytes": 3800},
-            {"group": "MLKEM768", "client_hello_len": 1516, "server_hello_len": 1206, "total_handshake_bytes": 3672}
-        ]
-
-    categories = [item["group"] for item in sizes_data]
-    ch_lens = [item["client_hello_len"] for item in sizes_data]
-    sh_lens = [item["server_hello_len"] for item in sizes_data]
-
-    generate_svg_bar_chart(
-        title="Taille des messages TLS 1.3 : ClientHello & ServerHello vs MTU (1500)",
-        categories=categories,
-        values_dict={
-            "ClientHello (octets)": ch_lens,
-            "ServerHello (octets)": sh_lens
-        },
-        colors={
-            "ClientHello (octets)": "#2563eb",
-            "ServerHello (octets)": "#059669"
-        },
-        filename=PLOTS_DIR / "plot_message_sizes.svg",
-        ylabel="Taille en octets",
-        threshold=1460,
-        threshold_label="Seuil MSS TCP usuel (~1460 octets)"
-    )
-
-    # 2. Latence vs RTT
-    summary_json = RESULTS_DIR / "benchmark_summary.json"
-    if summary_json.exists():
-        with open(summary_json, "r", encoding="utf-8") as f:
-            summary = json.load(f)
-    else:
-        # Jeu par défaut calibré
-        summary = []
-        for rtt in [0, 5, 25, 75]:
-            for grp, base in [("X25519", 1.4), ("P-256", 2.0), ("X25519MLKEM768", 3.8), ("MLKEM768", 3.1)]:
-                mean_v = base + (rtt * 1.5 if rtt > 0 else 0.8)
-                summary.append({
-                    "network_condition": f"RTT_{rtt}",
-                    "rtt_ms": rtt,
-                    "loss_pct": 0,
-                    "group": grp,
-                    "mean_ms": round(mean_v, 2),
-                    "stdev_ms": round(0.3 + rtt * 0.04, 2),
-                    "handshakes_per_sec": round(1000.0 / mean_v, 1)
-                })
-
-    # Regrouper par groupe cryptographique
-    rtt_values = sorted(list(set(row["rtt_ms"] for row in summary if row["loss_pct"] == 0)))
-    series_data = {}
-    colors = {
-        "X25519": "#3b82f6",
-        "P-256": "#6366f1",
-        "X25519MLKEM768": "#ef4444",
-        "SecP256r1MLKEM768": "#f97316",
-        "MLKEM768": "#10b981"
+def describe(xs):
+    return {
+        "n": len(xs), "median": pct(xs, 50), "q1": pct(xs, 25), "q3": pct(xs, 75),
+        "p5": pct(xs, 5), "p95": pct(xs, 95), "mean": st.mean(xs) if xs else float("nan"),
+        "std": st.stdev(xs) if len(xs) > 1 else 0.0, "min": min(xs) if xs else float("nan"),
+        "max": max(xs) if xs else float("nan"),
     }
 
-    for row in summary:
-        if row["loss_pct"] == 0:
-            grp = row["group"]
-            if grp not in series_data:
-                series_data[grp] = []
-            series_data[grp].append({
-                "x": row["rtt_ms"],
-                "mean": row["mean_ms"],
-                "std": row["stdev_ms"]
-            })
 
-    for grp in series_data:
-        series_data[grp].sort(key=lambda p: p["x"])
+def load(pattern):
+    out = []
+    for f in sorted(RES.glob(pattern)):
+        d = json.loads(f.read_text())
+        d["_file"] = str(f.relative_to(ROOT))
+        out.append(d)
+    return out
 
-    generate_svg_line_chart(
-        title="Latence du Handshake TLS 1.3 en fonction du RTT (tc netem)",
-        x_values=rtt_values,
-        series_data=series_data,
-        colors=colors,
-        filename=PLOTS_DIR / "plot_latency_vs_rtt.svg",
-        xlabel="RTT Réseau injecté via tc netem (ms)",
-        ylabel="Latence moyenne du handshake (ms)"
-    )
 
-    # 3. Débit Handshakes / seconde
-    # Comparaison sous condition LAN (RTT 5ms)
-    lan_data = [row for row in summary if row.get("rtt_ms") == 5 and row.get("loss_pct") == 0]
-    if not lan_data:
-        lan_data = [row for row in summary if row.get("rtt_ms") == 0 and row.get("loss_pct") == 0]
+def write_csv(name, rows):
+    if not rows:
+        return
+    path = RES / name
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()})
+    print(f"[csv] {path.relative_to(ROOT)}")
 
-    if lan_data:
-        cat_tp = [row["group"] for row in lan_data]
-        val_tp = [row["handshakes_per_sec"] for row in lan_data]
-        generate_svg_bar_chart(
-            title="Débit maximal de négociations de sessions (Handshakes/sec)",
-            categories=cat_tp,
-            values_dict={"Débit (connexions/s)": val_tp},
-            colors={"Débit (connexions/s)": "#8b5cf6"},
-            filename=PLOTS_DIR / "plot_throughput.svg",
-            ylabel="Handshakes / seconde"
-        )
 
-    # 4. Impact des certificats post-quantiques (ML-DSA vs ECDSA)
-    cert_categories = ["ECDSA (P-256)", "RSA 2048", "RSA 4096", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
-    cert_sizes = [700, 1200, 2100, 3800, 5200, 6800]
-    chain_3_sizes = [s * 3 for s in cert_sizes]
+# --------------------------------------------------------------------------
+# Mini-bibliothèque SVG
+# --------------------------------------------------------------------------
+class Svg:
+    def __init__(self, w, h, title, subtitle=""):
+        self.w, self.h = w, h
+        self.parts = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
+            f'width="{w}" height="{h}" font-family="Helvetica, Arial, sans-serif">',
+            f'<title>{escape(title)}</title>',
+            f'<rect width="{w}" height="{h}" fill="{SURFACE}"/>',
+            f'<text x="16" y="26" font-size="16" font-weight="bold" fill="{TEXT}">{escape(title)}</text>',
+        ]
+        if subtitle:
+            self.parts.append(f'<text x="16" y="46" font-size="12" fill="{TEXT2}">{escape(subtitle)}</text>')
 
-    generate_svg_bar_chart(
-        title="Impact de la taille de chaîne de certificats X.509 (ML-DSA vs Classique)",
-        categories=cert_categories,
-        values_dict={
-            "Certificat seul (octets)": cert_sizes,
-            "Chaîne de 3 certificats (octets)": chain_3_sizes
-        },
-        colors={
-            "Certificat seul (octets)": "#0284c7",
-            "Chaîne de 3 certificats (octets)": "#e11d48"
-        },
-        filename=PLOTS_DIR / "plot_cert_chain_impact.svg",
-        ylabel="Taille en octets",
-        threshold=14600,
-        threshold_label="Fenêtre TCP Initiale CWND (10 MSS = ~14.6 Ko)"
-    )
+    def add(self, s):
+        self.parts.append(s)
 
-    print(f"\n[OK] Tous les graphiques ont été générés dans {PLOTS_DIR}")
+    def text(self, x, y, s, size=11, anchor="start", color=TEXT2, weight="normal", rotate=None):
+        tr = f' transform="rotate({rotate} {x:.1f} {y:.1f})"' if rotate else ""
+        self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" '
+                 f'fill="{color}" font-weight="{weight}"{tr}>{escape(str(s))}</text>')
+
+    def line(self, x1, y1, x2, y2, color=AXIS, width=1, dash=""):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        self.add(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                 f'stroke="{color}" stroke-width="{width}"{d}/>')
+
+    def marker(self, kind, x, y, color, r=4.5):
+        ring = f'stroke="{SURFACE}" stroke-width="1.5"'
+        if kind == "circle":
+            self.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{color}" {ring}/>')
+        elif kind == "square":
+            self.add(f'<rect x="{x - r:.1f}" y="{y - r:.1f}" width="{2 * r}" height="{2 * r}" fill="{color}" {ring}/>')
+        elif kind == "diamond":
+            self.add(f'<polygon points="{x:.1f},{y - r - 1:.1f} {x + r + 1:.1f},{y:.1f} {x:.1f},{y + r + 1:.1f} '
+                     f'{x - r - 1:.1f},{y:.1f}" fill="{color}" {ring}/>')
+        elif kind == "triangle":
+            self.add(f'<polygon points="{x:.1f},{y - r - 1:.1f} {x + r + 1:.1f},{y + r:.1f} '
+                     f'{x - r - 1:.1f},{y + r:.1f}" fill="{color}" {ring}/>')
+        else:  # cross
+            self.add(f'<path d="M{x - r:.1f},{y - r:.1f}L{x + r:.1f},{y + r:.1f}M{x - r:.1f},{y + r:.1f}'
+                     f'L{x + r:.1f},{y - r:.1f}" stroke="{color}" stroke-width="2.5"/>')
+
+    def bar(self, x, y0, y1, w, color):
+        """Barre ancrée sur la ligne de base y0, coins arrondis (4 px) à l'extrémité."""
+        top, h = min(y0, y1), abs(y0 - y1)
+        r = min(4, h / 2, w / 2)
+        self.add(f'<path d="M{x:.1f},{y0:.1f}V{top + r:.1f}Q{x:.1f},{top:.1f} {x + r:.1f},{top:.1f}'
+                 f'H{x + w - r:.1f}Q{x + w:.1f},{top:.1f} {x + w:.1f},{top + r:.1f}V{y0:.1f}Z" fill="{color}"/>')
+
+    def legend(self, x, y, items):
+        """items : [(libellé, couleur, marqueur)] sur une ligne."""
+        for label, color, mk in items:
+            self.line(x, y - 4, x + 18, y - 4, color, 2)
+            if mk:
+                self.marker(mk, x + 9, y - 4, color, 3.5)
+            self.text(x + 24, y, label, 11, color=TEXT)
+            x += 34 + 6.6 * len(label)
+
+    def save(self, name):
+        self.add("</svg>")
+        PLOTS.mkdir(parents=True, exist_ok=True)
+        (PLOTS / name).write_text("\n".join(self.parts), encoding="utf-8")
+        print(f"[svg] results/plots/{name}")
+
+
+class Axes:
+    """Repère cartésien : x catégoriel ou numérique, y numérique (axe unique)."""
+
+    def __init__(self, svg, x0, y0, w, h, ymax, ylabel, ymin=0, xmin=None, xmax=None,
+                 ticks=5, fmt="{:g}"):
+        self.s, self.x0, self.y0, self.w, self.h = svg, x0, y0, w, h
+        self.ymin, self.ymax, self.xmin, self.xmax = ymin, ymax, xmin, xmax
+        for i in range(ticks + 1):
+            v = ymin + (ymax - ymin) * i / ticks
+            y = self.Y(v)
+            svg.line(x0, y, x0 + w, y, GRID)
+            svg.text(x0 - 8, y + 4, fmt.format(v), 10, "end")
+        svg.line(x0, y0 + h, x0 + w, y0 + h, AXIS)
+        svg.text(x0 - 48, y0 + h / 2, ylabel, 11, "middle", TEXT, rotate=-90)
+
+    def Y(self, v):
+        return self.y0 + self.h - (v - self.ymin) / (self.ymax - self.ymin) * self.h
+
+    def X(self, v):
+        return self.x0 + (v - self.xmin) / (self.xmax - self.xmin) * self.w
+
+
+def nice_max(v):
+    if v <= 0:
+        return 1
+    import math
+    e = 10 ** math.floor(math.log10(v))
+    for m in (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10):
+        if m * e >= v:
+            return m * e
+    return 10 * e
+
+
+def grouped_bars(name, title, subtitle, cats, series, ylabel, refs=(), err=None, fmt="{:g}",
+                 cat_label=lambda c: c, value_fmt="{:.0f}"):
+    """series : [(libellé, couleur, [valeurs par catégorie])]
+    err : même forme que series, [(bas, haut)] pour une barre d'erreur.
+    refs : [(valeur, libellé)] lignes de référence horizontales."""
+    W, H = 860, 440
+    s = Svg(W, H, title, subtitle)
+    vmax = max([v for _, _, vs in series for v in vs if v is not None]
+               + [r for r, _ in refs]
+               + ([hi for e in (err or []) for _, hi in e if hi is not None]))
+    ax = Axes(s, 80, 80, W - 110, H - 160, nice_max(vmax * 1.08), ylabel, fmt=fmt)
+    gw = ax.w / len(cats)
+    bw = min(46, gw * 0.75 / len(series))
+    for i, c in enumerate(cats):
+        cx = ax.x0 + gw * (i + 0.5)
+        for j, (_, color, vs) in enumerate(series):
+            v = vs[i]
+            if v is None:
+                continue
+            x = cx - bw * len(series) / 2 + j * bw + 1
+            s.bar(x, ax.Y(0), ax.Y(v), bw - 2, color)
+            if err and err[j][i] is not None:
+                lo, hi = err[j][i]
+                xm = x + (bw - 2) / 2
+                s.line(xm, ax.Y(lo), xm, ax.Y(hi), TEXT, 1.2)
+                s.line(xm - 4, ax.Y(lo), xm + 4, ax.Y(lo), TEXT, 1.2)
+                s.line(xm - 4, ax.Y(hi), xm + 4, ax.Y(hi), TEXT, 1.2)
+            if len(series) <= 2:
+                top = v
+                if err and err[j][i] is not None:
+                    top = max(v, err[j][i][1])
+                s.text(x + (bw - 2) / 2, ax.Y(top) - 5, value_fmt.format(v), 10, "middle", TEXT)
+        s.text(cx, ax.y0 + ax.h + 18, cat_label(c), 11, "middle", TEXT)
+    for v, label in refs:
+        s.line(ax.x0, ax.Y(v), ax.x0 + ax.w, ax.Y(v), "#ec4647", 1.5, "6,4")
+        s.text(ax.x0 + 4, ax.Y(v) - 5, label, 10, "start", TEXT)
+    if len(series) > 1:
+        s.legend(ax.x0, H - 22, [(l, c, None) for l, c, _ in series])
+    s.save(name)
+
+
+# --------------------------------------------------------------------------
+# 1. Coût sur le fil
+# --------------------------------------------------------------------------
+def sizes():
+    rows = []
+    for d in load("sizes/*.json"):
+        hs = d["handshakes"]
+        if not hs:
+            continue
+        label = d["group"] if d["group"] in GROUPS else f"scénario {Path(d['_file']).stem[9:]}"
+        row = {"configuration": label, "offered_groups": d["group"],
+               "negotiated_group": hs[0]["negotiated_group"], "n": len(hs),
+               "failures": d["failures"]}
+        for k in ("client_hello_len", "client_hello_segs", "server_hello_len", "hs_segments",
+                  "hs_payload_segments", "hs_tcp_payload", "hs_wire_bytes",
+                  "server_flight_bytes", "server_flight_segs"):
+            vals = [h[k] for h in hs]
+            row[k] = st.median(vals)
+            if min(vals) != max(vals):
+                row[k + "_min"], row[k + "_max"] = min(vals), max(vals)
+        rows.append(row)
+    order = {g: i for i, g in enumerate(GROUPS)}
+    rows.sort(key=lambda r: order.get(r["configuration"], 99))
+    write_csv("summary_sizes.csv", [{k: r.get(k) for k in rows[0]} for r in rows] if rows else [])
+    if not rows:
+        return rows
+    cats = [r["configuration"] for r in rows]
+    short = lambda c: (c.replace("scénario ", "")
+                       .replace("defaut-openssl", "défaut OpenSSL\n(2 key_share)")
+                       .replace("3-keyshares", "3 key_share").replace("SecP256r1", "P256"))
+    grouped_bars(
+        "plot_message_sizes.svg", "Taille du ClientHello et du ServerHello",
+        "Message handshake, en-tête inclus. Ligne : MSS TCP (1460 o) au-delà duquel le ClientHello "
+        "occupe 2 segments.",
+        cats, [("ClientHello", "#257de0", [r["client_hello_len"] for r in rows]),
+               ("ServerHello", "#f47230", [r["server_hello_len"] for r in rows])],
+        "octets", refs=[(1460, "MSS 1460 o")], cat_label=lambda c: short(c).split("\n")[0])
+    grouped_bars(
+        "plot_handshake_volume.svg", "Volume total du handshake (SYN → Finished client)",
+        "Charge utile TCP dans les deux sens, certificat ECDSA P-256.",
+        cats, [("octets TLS", NEUTRAL, [r["hs_tcp_payload"] for r in rows])],
+        "octets", cat_label=lambda c: short(c).split("\n")[0])
+    grouped_bars(
+        "plot_tcp_segments.svg", "Segments TCP avant la fin du handshake",
+        "Tous les segments du SYN au Finished client (ACK purs compris) et segments du seul ClientHello.",
+        cats, [("tous les segments", "#257de0", [r["hs_segments"] for r in rows]),
+               ("segments du ClientHello", "#f47230", [r["client_hello_segs"] for r in rows])],
+        "segments", cat_label=lambda c: short(c).split("\n")[0])
+    return rows
+
+
+# --------------------------------------------------------------------------
+# 2. Latence selon le RTT et la perte
+# --------------------------------------------------------------------------
+def latency():
+    rows = []
+    for d in load("latency/*.json"):
+        tot = [h["t_total_ms"] for h in d["handshakes"]]
+        tls = [h["t_tls_ms"] for h in d["handshakes"]]
+        if not tot:
+            continue
+        a, b = describe(tot), describe(tls)
+        rows.append({"condition": d["condition"], "rtt_ms": d["rtt_ms"], "loss_pct": d["loss_pct"],
+                     "group": d["group"], "n": a["n"], "failures": d["failures"],
+                     **{f"total_{k}": v for k, v in a.items() if k != "n"},
+                     **{f"tls_{k}": v for k, v in b.items() if k != "n"},
+                     "retransmissions": sum(h["retransmissions"] for h in d["handshakes"])})
+    rows.sort(key=lambda r: (r["loss_pct"], r["rtt_ms"], GROUPS.index(r["group"])))
+    write_csv("summary_latency.csv", rows)
+
+    noloss = [r for r in rows if r["loss_pct"] == 0]
+    rtts = sorted({r["rtt_ms"] for r in noloss})
+    if len(rtts) >= 2:
+        # Latence relative au RTT : on trace (médiane - RTT x nb d'allers-retours attendu)
+        # n'aurait pas de sens général ; on trace la médiane brute, axe unique.
+        W, H = 860, 470
+        s = Svg(W, H, "Latence du handshake (SYN → Finished client) selon le RTT",
+                "Médiane et intervalle interquartile, "
+                f"{cfg.REPS_LATENCY} handshakes par point, sans perte, certificat ECDSA P-256.")
+        ymax = nice_max(max(r["total_q3"] for r in noloss) * 1.05)
+        ax = Axes(s, 80, 80, W - 250, H - 150, ymax, "latence (ms)", xmin=0, xmax=max(rtts))
+        for v in rtts:
+            s.text(ax.X(v), ax.y0 + ax.h + 18, f"{v:g}", 10, "middle")
+        s.text(ax.x0 + ax.w / 2, ax.y0 + ax.h + 38, "RTT ajouté par netem (ms)", 11, "middle", TEXT)
+        for gi, g in enumerate(GROUPS):
+            pts = sorted((r["rtt_ms"], r) for r in noloss if r["group"] == g)
+            if not pts:
+                continue
+            off = (gi - 2) * 3  # léger décalage horizontal pour que les barres ne se masquent pas
+            path = " ".join(f"{'M' if i == 0 else 'L'}{ax.X(x) + off:.1f},{ax.Y(r['total_median']):.1f}"
+                            for i, (x, r) in enumerate(pts))
+            dash = f' stroke-dasharray="{DASH[g]}"' if DASH[g] else ""
+            s.add(f'<path d="{path}" fill="none" stroke="{COLOR[g]}" stroke-width="2"{dash}/>')
+            for x, r in pts:
+                s.line(ax.X(x) + off, ax.Y(r["total_q1"]), ax.X(x) + off, ax.Y(r["total_q3"]), COLOR[g], 1.5)
+                s.marker(MARKER[g], ax.X(x) + off, ax.Y(r["total_median"]), COLOR[g])
+            # étiquette directe en bout de courbe
+            x, r = pts[-1]
+            s.text(ax.X(x) + 12, ax.Y(r["total_median"]) + 4 + (gi - 2) * 11, g, 10, color=TEXT)
+        s.legend(ax.x0, H - 18, [(g, COLOR[g], MARKER[g]) for g in GROUPS])
+        s.save("plot_latency_vs_rtt.svg")
+
+    lossy = [r for r in rows if r["rtt_ms"] == 50]
+    losses = sorted({r["loss_pct"] for r in lossy})
+    if len(losses) >= 2:
+        cats = [f"perte {l:g} %" for l in losses]
+        ser, err = [], []
+        for g in GROUPS:
+            vals, e = [], []
+            for l in losses:
+                r = next((r for r in lossy if r["group"] == g and r["loss_pct"] == l), None)
+                vals.append(r["total_median"] if r else None)
+                e.append((r["total_q1"], r["total_p95"]) if r else None)
+            ser.append((g, COLOR[g], vals))
+            err.append(e)
+        grouped_bars("plot_latency_loss.svg", "Latence du handshake à RTT 50 ms selon la perte",
+                     "Barre : médiane. Trait : du premier quartile au 95e percentile "
+                     "(la perte allonge surtout la queue de distribution).",
+                     cats, ser, "latence (ms)", err=err)
+    return rows
+
+
+# --------------------------------------------------------------------------
+# 3. Certificats : taille de chaîne et premier RTT
+# --------------------------------------------------------------------------
+def certs():
+    der = {}
+    p = RES / "certs" / "cert_der_sizes.json"
+    if p.exists():
+        der = json.loads(p.read_text())
+    rows = []
+    for d in load("certs/rtt*.json"):
+        hs = d["handshakes"]
+        if not hs:
+            continue
+        a = describe([h["t_total_ms"] for h in hs])
+        prof = d["profile"]
+        rows.append({"profile": prof, "rtt_ms": d["rtt_ms"], "group": d["group"], "n": a["n"],
+                     "failures": d["failures"],
+                     "leaf_der": der.get(prof, {}).get("leaf"),
+                     "intermediate_der": der.get(prof, {}).get("intermediate"),
+                     "chain_sent_der": (der[prof]["leaf"] + der[prof]["intermediate"]) if prof in der else None,
+                     "server_flight_bytes": st.median(h["server_flight_bytes"] for h in hs),
+                     "server_flight_segs": st.median(h["server_flight_segs"] for h in hs),
+                     "hs_segments": st.median(h["hs_segments"] for h in hs),
+                     **{f"total_{k}": v for k, v in a.items() if k != "n"}})
+    rows.sort(key=lambda r: (r["rtt_ms"], PROFILES.index(r["profile"])))
+    write_csv("summary_certs.csv", rows)
+    base = [r for r in rows if r["rtt_ms"] == 0] or rows
+    if base:
+        grouped_bars("plot_cert_chain_impact.svg",
+                     "Vol du serveur selon le certificat (X25519MLKEM768)",
+                     "ServerHello … Finished serveur, mesuré dans la capture. Ligne : fenêtre de congestion "
+                     "initiale (10 × 1448 o).",
+                     [r["profile"] for r in base],
+                     [("vol du serveur", NEUTRAL, [r["server_flight_bytes"] for r in base])],
+                     "octets", refs=[(10 * 1448, "initcwnd = 10 segments")],
+                     cat_label=lambda c: PROFILE_LABEL[c])
+    rtts = sorted({r["rtt_ms"] for r in rows})
+    if rtts:
+        ser, err = [], []
+        palette = ["#257de0", "#f47230", "#00b894"]
+        for i, rtt in enumerate(rtts):
+            vals, e = [], []
+            for prof in PROFILES:
+                r = next((r for r in rows if r["profile"] == prof and r["rtt_ms"] == rtt), None)
+                vals.append(r["total_median"] if r else None)
+                e.append((r["total_q1"], r["total_q3"]) if r else None)
+            ser.append((f"RTT {rtt:g} ms", palette[i % 3], vals))
+            err.append(e)
+        grouped_bars("plot_cert_latency.svg",
+                     "Latence du handshake selon le certificat (X25519MLKEM768)",
+                     "Médiane et intervalle interquartile. Un vol serveur > initcwnd coûte un RTT de plus.",
+                     PROFILES, ser, "latence (ms)", err=err, cat_label=lambda c: PROFILE_LABEL[c],
+                     value_fmt="{:.1f}")
+    return rows
+
+
+# --------------------------------------------------------------------------
+# 4. Débit et coût de calcul
+# --------------------------------------------------------------------------
+def throughput():
+    rows = []
+    for d in load("throughput/*.json"):
+        v = [r["handshakes_per_s"] for r in d["runs"]]
+        a = describe(v)
+        rows.append({"condition": d["condition"], "rtt_ms": d["rtt_ms"], "loss_pct": d["loss_pct"],
+                     "group": d["group"], "profile": d["profile"], "runs": a["n"],
+                     "hs_per_s_mean": a["mean"], "hs_per_s_std": a["std"],
+                     "hs_per_s_min": a["min"], "hs_per_s_max": a["max"]})
+    rows.sort(key=lambda r: (r["loss_pct"], r["rtt_ms"], r["profile"], r["group"]))
+    write_csv("summary_throughput.csv", rows)
+    conds = [c for c in cfg.STIME_CONDITIONS
+             if any(r["condition"] == c and r["profile"] == cfg.DEFAULT_PROFILE for r in rows)]
+    if conds:
+        ser, err = [], []
+        for g in GROUPS:
+            vals, e = [], []
+            for c in conds:
+                r = next((r for r in rows if r["condition"] == c and r["group"] == g
+                          and r["profile"] == cfg.DEFAULT_PROFILE), None)
+                vals.append(r["hs_per_s_mean"] if r else None)
+                e.append((r["hs_per_s_mean"] - r["hs_per_s_std"], r["hs_per_s_mean"] + r["hs_per_s_std"])
+                         if r else None)
+            ser.append((g, COLOR[g], vals))
+            err.append(e)
+        grouped_bars("plot_throughput.svg", "Débit séquentiel en handshakes complets par seconde",
+                     f"openssl s_time -new, {cfg.STIME_SECONDS} s par mesure, moyenne ± écart-type "
+                     f"sur {cfg.STIME_REPS} mesures, certificat ECDSA P-256.",
+                     conds, ser, "handshakes / s", err=err)
+    return rows
+
+
+def speed():
+    p = RES / "speed.json"
+    if not p.exists():
+        return []
+    data = json.loads(p.read_text())
+    rows = []
+    for alg in dict.fromkeys(r["alg"] for r in data):
+        rs = [r for r in data if r["alg"] == alg]
+        row = {"alg": alg, "kind": rs[0]["kind"], "reps": len(rs)}
+        for k in ("derive_per_s", "keygen_per_s", "encaps_per_s", "decaps_per_s",
+                  "sign_per_s", "verify_per_s"):
+            vals = [r[k] for r in rs if k in r]
+            if vals:
+                row[k] = st.mean(vals)
+                row[k + "_std"] = st.stdev(vals) if len(vals) > 1 else 0.0
+                # coût en microsecondes par opération
+                row[k.replace("_per_s", "_us")] = 1e6 / st.mean(vals)
+        rows.append(row)
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    write_csv("summary_speed.csv", [{k: r.get(k) for k in keys} for r in rows])
+
+    # Coût côté client d'un échange de clé : keygen + décapsulation (KEM) ou
+    # 2 opérations (génération de clé éphémère + dérivation) pour ECDH.
+    kex = []
+    for r in rows:
+        if r["kind"] == "kem":
+            kex.append((r["alg"], r["keygen_us"] + r["decaps_us"], r["encaps_us"]))
+        elif r["kind"] == "kex":
+            kex.append((r["alg"], 2 * r["derive_us"], 2 * r["derive_us"]))
+    if kex:
+        grouped_bars("plot_crypto_cost.svg", "Coût de calcul de l'échange de clé (openssl speed)",
+                     "Client : génération + décapsulation (KEM) ou 2 multiplications scalaires (ECDH, "
+                     "approximation). Serveur : encapsulation.",
+                     [k[0] for k in kex], [("client", "#257de0", [k[1] for k in kex]),
+                                           ("serveur", "#f47230", [k[2] for k in kex])],
+                     "µs par handshake", cat_label=lambda c: c.replace("SecP256r1", "P256"),
+                     value_fmt="{:.0f}")
+    return rows
+
+
+# --------------------------------------------------------------------------
+# Statistiques du jeu de données
+# --------------------------------------------------------------------------
+def dataset_stats(sz, lat, crt, thr):
+    def count(pattern):
+        files = load(pattern)
+        return {"configurations": len(files),
+                "handshakes_reussis": sum(len(d.get("handshakes", [])) for d in files),
+                "tentatives": sum(d.get("attempts", 0) for d in files),
+                "echecs": sum(d.get("failures", 0) for d in files)}
+
+    measured = {(r["rtt_ms"], r["loss_pct"]) for r in lat}
+    missing = [c["name"] for c in cfg.NET_CONDITIONS
+               if (c["rtt_ms"], c["loss_pct"]) not in measured]
+    stats = {
+        "campagne_cout_sur_le_fil": count("sizes/*.json"),
+        "campagne_latence": count("latency/*.json"),
+        "campagne_certificats": count("certs/rtt*.json"),
+        "campagne_debit": {"configurations": len(thr),
+                           "mesures_s_time": sum(r["runs"] for r in thr)},
+        "conditions_netem_non_mesurees": missing,
+        "contenu": "Handshakes TLS 1.3 complets entre deux conteneurs (même hôte, pont Docker, "
+                   "MTU 1500), un processus s_client par handshake, capture côté client.",
+        "hors_perimetre": [
+            "pas de reprise de session (PSK) ni de 0-RTT : uniquement des handshakes complets",
+            "pas de vrai réseau physique : RTT et pertes émulés par tc netem",
+            "client OpenSSL uniquement : les ClientHello de navigateurs (GREASE, ECH, ...) "
+            "ne sont pas reproduits",
+            "débit séquentiel (un client à la fois) : la capacité multi-cœur du serveur n'est pas mesurée",
+        ],
+    }
+    (RES / "dataset_stats.json").write_text(json.dumps(stats, indent=1, ensure_ascii=False))
+    print("[json] results/dataset_stats.json")
+
+
+def main():
+    sz, lat, crt = sizes(), latency(), certs()
+    thr = throughput()
+    speed()
+    dataset_stats(sz, lat, crt, thr)
+
 
 if __name__ == "__main__":
-    plot_all()
+    main()

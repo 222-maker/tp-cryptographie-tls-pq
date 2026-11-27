@@ -1,0 +1,25 @@
+{
+ "group": "X25519MLKEM768",
+ "profile": "rsa2048",
+ "condition": "rtt0",
+ "rtt_ms": 0.0,
+ "loss_pct": 0.0,
+ "check_output_group": "X25519MLKEM768",
+ "runs": [
+  {
+   "connections": 3145,
+   "seconds": 11,
+   "handshakes_per_s": 285.91
+  },
+  {
+   "connections": 3120,
+   "seconds": 11,
+   "handshakes_per_s": 283.64
+  },
+  {
+   "connections": 2998,
+   "seconds": 11,
+   "handshakes_per_s": 272.55
+  }
+ ]
+}
