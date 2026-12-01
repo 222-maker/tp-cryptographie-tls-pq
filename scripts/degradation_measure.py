@@ -13,10 +13,14 @@ GROUPS = {29: "X25519", 23: "P-256", 4588: "X25519MLKEM768"}
 FIELDS = ["frame.number", "frame.time_epoch", "tcp.stream", "tcp.srcport",
           "tcp.flags.syn", "tcp.flags.ack", "tcp.flags.reset", "tcp.len",
           "tcp.analysis.retransmission", "tls.handshake.type", "tls.handshake.random",
-          "tls.handshake.extensions_key_share_group", "tls.handshake.length"]
+          "tls.handshake.extensions_key_share_group", "tls.handshake.length", "tls.alert_message.desc"]
 CASES = {
     "hrr_baseline": (4443, "X25519MLKEM768", "X25519MLKEM768", 0, "success"),
     "hrr_forced": (4443, "*P-256:X25519MLKEM768", "X25519MLKEM768", 1, "success"),
+    "fallback_x25519": (4444, "*X25519MLKEM768:*X25519", "X25519", 0, "success"),
+    "fallback_p256": (4445, "*X25519MLKEM768:*P-256", "P-256", 0, "success"),
+    "fallback_hrr": (4444, "*X25519MLKEM768:X25519", "X25519", 1, "success"),
+    "fallback_no_common": (4444, "X25519MLKEM768", None, 0, "alert"),
 }
 
 
@@ -41,6 +45,7 @@ def analyse(rows, port):
         "negotiated_group": GROUPS.get(group[0], str(group[0])) if group else None,
         "client_finished": bool(finished),
         "reset": any(r["tcp.flags.reset"] in ("1", "True") for r in rows),
+        "alerts": [v for r in rows for v in values(r, "tls.alert_message.desc")],
         "first_keyshares": values(ch[0], "tls.handshake.extensions_key_share_group") if ch else [],
         "t_total_ms": None,
         "evidence_frames": {"client_hello": [int(r["frame.number"]) for r in ch],
@@ -127,7 +132,8 @@ def run_case(name, n, rtt):
                       metric["negotiated_group"] == expected and metric["hrr_count"] == retries and
                       metric["client_hellos"] == retries + 1 and metric["server_hellos"] == 1)
         else:
-            passed = not attempt["verified"] and not metric["client_finished"]
+            passed = (not attempt["verified"] and not attempt["timeout"] and not metric["client_finished"]
+                      and 40 in metric["alerts"] and metric["server_hellos"] == 0)
         metric["passed"] = passed
         valid = valid and passed
     times = [m["t_total_ms"] for m in metrics if m["t_total_ms"] is not None]

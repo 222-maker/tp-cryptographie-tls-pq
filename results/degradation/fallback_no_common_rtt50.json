@@ -1,0 +1,355 @@
+{
+  "case": "fallback_no_common",
+  "rtt_added_ms": 50.0,
+  "groups_offered": "X25519MLKEM768",
+  "expected_group": null,
+  "expected_hrr": 0,
+  "expected_outcome": "alert",
+  "attempts": [
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n287B082F34760000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 126.622
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n287B18DD1D760000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 122.71
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n287B160C5A7D0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 125.269
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n280BAA2C0A7E0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 122.619
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n280BC88EF5770000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 123.971
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n28BB229A4A790000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 120.401
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n289B2FB768720000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 124.509
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n281BAB2D257B0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 126.002
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n28DBCDCA0A710000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 124.283
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n284B6378707B0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40\n",
+      "elapsed_ms": 130.039
+    }
+  ],
+  "measurements": [
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          4
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 0,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          14
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 1,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          24
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 2,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          34
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 3,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          44
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 4,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          54
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 5,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          64
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 6,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          74
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 7,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          84
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 8,
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "alerts": [
+        40
+      ],
+      "first_keyshares": [
+        4588
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          94
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1407,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 9,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "median_total_ms": null,
+  "pcap": "captures/degradation/fallback_no_common_rtt50.pcap"
+}
