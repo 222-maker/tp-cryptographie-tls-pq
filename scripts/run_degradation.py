@@ -49,7 +49,7 @@ def main():
         command([*COMPOSE, "up", "-d", "server", "client"])
         for service in ("client", "server"):
             inside(service, "ethtool", "-K", "eth0", "tso", "off", "gso", "off", "gro", "off")
-        for port in (4443, 4444, 4445):
+        for port in (4443, 4444, 4445, 4446, 4447, 4448, 4449):
             for _ in range(30):
                 if inside("client", "nc", "-z", "server", str(port), check=False).returncode == 0:
                     break
@@ -58,12 +58,18 @@ def main():
                 raise RuntimeError(f"Serveur indisponible sur {port}")
         env = {"date_utc": datetime.now(timezone.utc).isoformat(), "host": platform.platform(),
                "openssl": inside("client", "openssl", "version").stdout.strip(),
+               "tshark": inside("client", "tshark", "--version").stdout.splitlines()[0],
+               "mtu": inside("client", "cat", "/sys/class/net/eth0/mtu").stdout.strip(),
+               "offloads": {s: inside(s, "ethtool", "-k", "eth0").stdout for s in ("client", "server")},
                "kernel": inside("client", "uname", "-r").stdout.strip(),
                "image": command(["docker", "image", "inspect", "tls-pq-bench:latest", "--format", "{{.Id}}"]).stdout.strip(),
-               "repetitions": 3 if a.quick else 10, "rtt_conditions_ms": [0, 50]}
+               "repetitions": 3 if a.quick else 10, "rtt_conditions_ms": [0, 50],
+               "cases": a.only or list(CASES), "netem": {}}
         (ROOT / "results/degradation/environment.json").write_text(json.dumps(env, indent=2), encoding="utf-8")
         for rtt in (0, 50):
             network(rtt)
+            env["netem"][str(rtt)] = {s: inside(s, "tc", "qdisc", "show", "dev", "eth0").stdout for s in ("client", "server")}
+            (ROOT / "results/degradation/environment.json").write_text(json.dumps(env, indent=2), encoding="utf-8")
             for case in a.only or CASES:
                 result = inside("client", "python3", "/tls/scripts/degradation_measure.py",
                                 "--case", case, "--n", str(env["repetitions"]), "--rtt", str(rtt))

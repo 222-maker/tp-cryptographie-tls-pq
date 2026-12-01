@@ -1,0 +1,456 @@
+{
+  "case": "middlebox_large_rst",
+  "measured_at_utc": "2026-12-01T11:14:15.081647+00:00",
+  "rtt_added_ms": 50.0,
+  "groups_offered": "*X25519MLKEM768:*X25519:*P-256",
+  "expected_group": null,
+  "expected_hrr": 0,
+  "expected_outcome": "rst",
+  "attempts": [
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n289B1DDBBB730000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 125.573
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n281BA9BA46740000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 131.214
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n289BE19908700000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 127.491
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n28CBEDC584740000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 126.047
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n28EB66F694700000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 124.684
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n28FBF9B5447B0000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 123.799
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n28EB7D6FFD700000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 124.813
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n286BAF941E750000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 123.934
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n289B97A4237C0000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 124.531
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "verified": false,
+      "output": "Connecting to 172.19.0.3\n28BBB264B6700000:error:0A000126:SSL routines::unexpected eof while reading:ssl/record/rec_layer_s3.c:698:\n",
+      "elapsed_ms": 135.035
+    }
+  ],
+  "measurements": [
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 42474,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          5
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 0,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:12.749536+00:00",
+        "client_port": 42474,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 42486,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          14
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 1,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:12.930388+00:00",
+        "client_port": 42486,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 42498,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          23
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 2,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:13.108312+00:00",
+        "client_port": 42498,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 42502,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          32
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 3,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:13.285960+00:00",
+        "client_port": 42502,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 42504,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          41
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 4,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:13.460906+00:00",
+        "client_port": 42504,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 42508,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          50
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 5,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:13.634863+00:00",
+        "client_port": 42508,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 40684,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          59
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 6,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:13.810124+00:00",
+        "client_port": 40684,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 40694,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          68
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 7,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:13.984034+00:00",
+        "client_port": 40694,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 40696,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          77
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 8,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:14.158458+00:00",
+        "client_port": 40696,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 40700,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": true,
+      "server_reset": true,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          86
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 9,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:14:14.343296+00:00",
+        "client_port": 40700,
+        "listen_port": 4447,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "rst"
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "median_total_ms": null,
+  "pcap": "captures/degradation/middlebox_large_rst_rtt50.pcap"
+}

@@ -1,0 +1,456 @@
+{
+  "case": "middlebox_large_drop",
+  "measured_at_utc": "2026-12-01T11:13:21.106250+00:00",
+  "rtt_added_ms": 0.0,
+  "groups_offered": "*X25519MLKEM768:*X25519:*P-256",
+  "expected_group": null,
+  "expected_hrr": 0,
+  "expected_outcome": "drop",
+  "attempts": [
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.368
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4007.609
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.883
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.976
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.657
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.546
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.703
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.609
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4008.437
+    },
+    {
+      "returncode": null,
+      "timeout": true,
+      "verified": false,
+      "output": "client deadline exceeded (4 s)",
+      "elapsed_ms": 4009.528
+    }
+  ],
+  "measurements": [
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 38098,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          5
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 0,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:12:39.852669+00:00",
+        "client_port": 38098,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 35750,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          15
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 1,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:12:43.911245+00:00",
+        "client_port": 35750,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 35762,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          25
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 2,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:12:47.968538+00:00",
+        "client_port": 35762,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 35778,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          35
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 3,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:12:52.025932+00:00",
+        "client_port": 35778,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 57212,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          45
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 4,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:12:56.087226+00:00",
+        "client_port": 57212,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 57220,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          55
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 5,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:13:00.142350+00:00",
+        "client_port": 57220,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 51148,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          65
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 6,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:13:04.205797+00:00",
+        "client_port": 51148,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 51160,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          75
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 7,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:13:08.264252+00:00",
+        "client_port": 51160,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 51168,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          85
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 8,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:13:12.319513+00:00",
+        "client_port": 51168,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    },
+    {
+      "client_hellos": 1,
+      "hrr_count": 0,
+      "server_hellos": 0,
+      "client_port": 55360,
+      "negotiated_group": null,
+      "client_finished": false,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [],
+      "first_keyshares": [
+        4588,
+        29,
+        23
+      ],
+      "t_total_ms": null,
+      "evidence_frames": {
+        "client_hello": [
+          95
+        ],
+        "hrr": [],
+        "server_hello": [],
+        "client_finished": []
+      },
+      "client_hello_bytes": 1524,
+      "first_client_flight_segments": 2,
+      "tcp_stream": 9,
+      "middlebox_event": {
+        "date_utc": "2026-12-01T11:13:16.379421+00:00",
+        "client_port": 55360,
+        "listen_port": 4448,
+        "record_bytes": 1529,
+        "limit": 1460,
+        "action": "drop"
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "median_total_ms": null,
+  "pcap": "captures/degradation/middlebox_large_drop_rtt0.pcap"
+}

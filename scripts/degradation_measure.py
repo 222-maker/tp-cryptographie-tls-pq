@@ -6,6 +6,7 @@ import statistics
 import subprocess
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 HRR_RANDOM = "cf21ad74e59a6111be1d8c021e65b891c2a211167abb8c5e079e09e2c8a8339c"
@@ -21,6 +22,13 @@ CASES = {
     "fallback_p256": (4445, "*X25519MLKEM768:*P-256", "P-256", 0, "success"),
     "fallback_hrr": (4444, "*X25519MLKEM768:X25519", "X25519", 1, "success"),
     "fallback_no_common": (4444, "X25519MLKEM768", None, 0, "alert"),
+    "middlebox_classic_pass": (4446, "X25519", "X25519", 0, "success"),
+    "middlebox_classic_rst": (4447, "X25519", "X25519", 0, "success"),
+    "middlebox_classic_drop": (4448, "X25519", "X25519", 0, "success"),
+    "middlebox_hybrid_small": (4447, "X25519MLKEM768", "X25519MLKEM768", 0, "success"),
+    "middlebox_large_pass": (4446, "*X25519MLKEM768:*X25519:*P-256", "X25519MLKEM768", 0, "success"),
+    "middlebox_large_rst": (4447, "*X25519MLKEM768:*X25519:*P-256", None, 0, "rst"),
+    "middlebox_large_drop": (4448, "*X25519MLKEM768:*X25519:*P-256", None, 0, "drop"),
 }
 
 
@@ -42,9 +50,11 @@ def analyse(rows, port):
     group = values(final[-1], "tls.handshake.extensions_key_share_group") if final else []
     result = {
         "client_hellos": len(ch), "hrr_count": len(hrr), "server_hellos": len(final),
+        "client_port": int(client[0]["tcp.srcport"]) if client else None,
         "negotiated_group": GROUPS.get(group[0], str(group[0])) if group else None,
         "client_finished": bool(finished),
         "reset": any(r["tcp.flags.reset"] in ("1", "True") for r in rows),
+        "server_reset": any(r["tcp.flags.reset"] in ("1", "True") for r in rows if r not in client),
         "alerts": [v for r in rows for v in values(r, "tls.alert_message.desc")],
         "first_keyshares": values(ch[0], "tls.handshake.extensions_key_share_group") if ch else [],
         "t_total_ms": None,
@@ -126,18 +136,34 @@ def run_case(name, n, rtt):
             cap.communicate(timeout=5)
         metrics = read_capture(pcap, keylog, port)
     valid = len(metrics) == n
+    events_path = Path("/tls/results/degradation/middlebox_events.jsonl")
+    events = [json.loads(line) for line in events_path.read_text().splitlines()] if name.startswith("middlebox_") else []
     for attempt, metric in zip(attempts, metrics):
         if outcome == "success":
             passed = (attempt["verified"] and metric["client_finished"] and metric["t_total_ms"] is not None and
                       metric["negotiated_group"] == expected and metric["hrr_count"] == retries and
                       metric["client_hellos"] == retries + 1 and metric["server_hellos"] == 1)
-        else:
+        elif outcome == "alert":
             passed = (not attempt["verified"] and not attempt["timeout"] and not metric["client_finished"]
                       and 40 in metric["alerts"] and metric["server_hellos"] == 0)
+        else:
+            passed = (not attempt["verified"] and not metric["client_finished"] and
+                      metric["server_hellos"] == 0 and metric["client_hellos"] == 1)
+            if outcome == "rst":
+                passed = passed and metric["server_reset"] and not attempt["timeout"]
+            elif outcome == "drop":
+                passed = passed and attempt["timeout"] and not metric["server_reset"]
+        if name.startswith("middlebox_large"):
+            passed = passed and metric.get("first_client_flight_segments", 0) >= 2 and metric.get("client_hello_bytes", 0) > 1460
+        if name.startswith("middlebox_"):
+            event = next((e for e in reversed(events) if e["client_port"] == metric["client_port"] and e["listen_port"] == port), None)
+            metric["middlebox_event"] = event
+            passed = passed and event is not None and event["action"] == (outcome if outcome in ("rst", "drop") else "pass")
         metric["passed"] = passed
         valid = valid and passed
     times = [m["t_total_ms"] for m in metrics if m["t_total_ms"] is not None]
-    result = {"case": name, "rtt_added_ms": rtt, "groups_offered": groups,
+    result = {"case": name, "measured_at_utc": datetime.now(timezone.utc).isoformat(),
+              "rtt_added_ms": rtt, "groups_offered": groups,
               "expected_group": expected, "expected_hrr": retries, "expected_outcome": outcome,
               "attempts": attempts, "measurements": metrics, "passed": valid,
               "median_total_ms": statistics.median(times) if times else None,

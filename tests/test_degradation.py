@@ -1,9 +1,12 @@
 """Régressions : HRR != ServerHello, Finished != second ClientHello."""
 import sys
 import unittest
+import socket
+import threading
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from degradation_measure import FIELDS, HRR_RANDOM, analyse
+from degradation_middlebox import first_record
 
 
 def frame(n, t, client=True, types="", group="", random="", syn="False", ack="True"):
@@ -34,6 +37,45 @@ class HandshakeTests(unittest.TestCase):
         self.assertIsNone(result["negotiated_group"])
         self.assertIsNone(result["t_total_ms"])
         self.assertFalse(result["client_finished"])
+
+    def test_numeric_flags_and_rst(self):
+        rows = [frame(1, 0, syn="1", ack="0"), frame(2, .01, types="1", group="29")]
+        reset = frame(3, .02, False)
+        reset["tcp.flags.reset"] = "True"
+        result = analyse(rows + [reset], 4443)
+        self.assertTrue(result["server_reset"])
+        self.assertIsNone(result["t_total_ms"])
+
+
+class RecordTests(unittest.TestCase):
+    def test_record_reassembled_across_partial_reads(self):
+        record = bytes.fromhex("1603010008") + bytes.fromhex("01000004") + b"test"
+        reader, writer = socket.socketpair()
+        reader.settimeout(2)
+        writer.settimeout(2)
+        def send():
+            for byte in record:
+                writer.sendall(bytes([byte]))
+            writer.close()
+        thread = threading.Thread(target=send)
+        thread.start()
+        try:
+            self.assertEqual(first_record(reader), record)
+        finally:
+            reader.close()
+            thread.join()
+
+    def test_truncated_record_rejected(self):
+        reader, writer = socket.socketpair()
+        reader.settimeout(2)
+        writer.settimeout(2)
+        writer.sendall(bytes.fromhex("1603010008") + b"\x01")
+        writer.close()
+        try:
+            with self.assertRaises(EOFError):
+                first_record(reader)
+        finally:
+            reader.close()
 
 
 if __name__ == "__main__":
