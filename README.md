@@ -182,3 +182,28 @@ tp-cryptographie-tls-pq/
     ├── dataset_stats.json      # Nombre de mesures et d'échecs par campagne
     └── plots/                  # Courbes SVG
 ```
+
+---
+
+## Section 7.3 — HRR, repli et middlebox
+
+La section 7.3 dispose d'un banc Docker isolé et d'un [rapport reproductible](docs/degradation_7_3.md).
+La campagne du 1er décembre 2026 couvre 13 scénarios, 2 RTT et 10 répétitions :
+**260 comportements attendus observés sur 260 essais**, dont 200 connexions vérifiées
+et 60 échecs volontairement provoqués (absence de groupe commun, RST ou timeout).
+
+- HRR : environ **50,1 ms supplémentaires** avec 50 ms de RTT ajouté.
+- Repli : X25519/P-256 négociés en TLS 1.3 ; HRR si la key_share classique manque.
+- Middlebox : ClientHello de 1524 octets sur 2 segments, accepté par le proxy permissif,
+  rejeté par RST ou bloqué jusqu'au timeout selon la politique simulée.
+  Le proxy modélise une limite de taille ; il ne représente pas un pare-feu réel.
+
+```powershell
+python scripts/run_degradation.py
+python analysis/summarize_degradation.py
+python -m unittest discover -s tests
+```
+
+Options : `--quick` pour 3 répétitions, `--skip-build` pour réutiliser l'image.
+Captures : `captures/degradation/`. Mesures et synthèses : `results/degradation/`.
+La section 7.4 reste à réaliser ; le banc et les résultats 7.1/7.2 sont conservés.
