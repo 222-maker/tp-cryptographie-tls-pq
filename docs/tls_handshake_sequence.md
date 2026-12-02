@@ -92,7 +92,7 @@ sequenceDiagram
 
 ## 4. Combinaison des secrets dans le key schedule
 
-Dans un groupe hybride, les deux secrets partagés sont **concaténés** puis utilisés comme entrée unique de l'échange de clé du key schedule de TLS 1.3 (draft-ietf-tls-ecdhe-mlkem). Pour `X25519MLKEM768`, l'ordre est `ss_mlkem || ss_x25519` (64 octets).
+Dans un groupe hybride, les deux secrets partagés sont **concaténés** puis utilisés comme entrée unique de l'échange de clé du key schedule de TLS 1.3 (RFC 10024, §4.3). Pour `X25519MLKEM768`, l'ordre est `ss_mlkem || ss_x25519` (64 octets).
 
 ```text
    ss_ML-KEM-768 (32 o)        ss_X25519 (32 o)
@@ -108,4 +108,4 @@ Dans un groupe hybride, les deux secrets partagés sont **concaténés** puis ut
    client_handshake_traffic   server_handshake_traffic
 ```
 
-Le secret de handshake reste sûr tant qu'**au moins un** des deux secrets n'est pas connu de l'attaquant. L'analyse détaillée du key schedule relève de la partie 7.4.
+La construction vise à préserver la confidentialité si au moins une composante reste sûre, sous les hypothèses du combineur et avec une implémentation correcte. Voir [le key schedule 7.4](key_schedule_7_4.md) et [ses limites de sécurité](securite_7_4.md) ; l'authentification n'est pas rendue post-quantique par le seul KEM hybride.

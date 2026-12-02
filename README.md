@@ -38,7 +38,7 @@ Conformément aux exigences du sujet 7, le travail est réparti équitablement e
 2. **Impact des Certificats Post-Quantiques (7.2 & 7.3)** :
    - Mesure / simulation de l'impact des certificats volumineux (ML-DSA-44/65/87) sur la taille de la chaîne et le dépassement de la fenêtre de congestion initiale TCP (`initcwnd` = 10 segments).
 3. **Étude Théorique & Key Schedule (7.4)** :
-   - Explication détaillée du Key Schedule de TLS 1.3 et de la concaténation HKDF-Extract ($ss_{classic} \parallel ss_{pq}$).
+   - Explication détaillée du Key Schedule de TLS 1.3 et de la concaténation HKDF-Extract (ordre des composantes défini par le groupe, voir section 7.4).
    - Analyse des limites de l'hybridation (ne protège pas l'authentification ni la compromission de CA).
    - Justification de la priorité donnée à l'échange de clé (KEM) face à la menace *Harvest Now, Decrypt Later*.
    - Références normatives primaires (RFC IETF, NIST FIPS 203/204, avis ANSSI).
@@ -206,4 +206,22 @@ python -m unittest discover -s tests
 
 Options : `--quick` pour 3 répétitions, `--skip-build` pour réutiliser l'image.
 Captures : `captures/degradation/`. Mesures et synthèses : `results/degradation/`.
-La section 7.4 reste à réaliser ; le banc et les résultats 7.1/7.2 sont conservés.
+La section 7.4 est documentée ci-dessous ; les résultats des campagnes précédentes sont conservés.
+
+
+## Section 7.4 — Key schedule et analyse de sécurité
+
+- [Dérivation des clés et hybridation](docs/key_schedule_7_4.md) : étapes HKDF,
+  transcript, Finished et ordre exact des secrets pour chaque groupe.
+- [Menaces et priorité de migration](docs/securite_7_4.md) : confidentialité,
+  authentification, compromission de CA et Harvest Now, Decrypt Later.
+- [Validation du 2 décembre 2026](docs/validation_2026_12_02.md) : commandes,
+  résultats et limites des vérifications.
+
+Références : RFC 8446/9846, RFC 9954 et 10024, RFC 5869/8448,
+NIST FIPS 203/204 et avis ANSSI. Pour X25519MLKEM768, le secret ML-KEM
+précède le secret X25519 ; l'ordre est inverse pour SecP256r1MLKEM768.
+
+Les tests de `tests/test_key_schedule.py` utilisent des vecteurs publics RFC,
+sans dépendance Python externe : `python -m unittest discover -s tests -v`.
+Ils vérifient les calculs présentés, pas une preuve de sécurité quantique.
