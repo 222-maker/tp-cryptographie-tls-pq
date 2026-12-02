@@ -1,0 +1,122 @@
+{
+ "date_utc": "2026-12-02T14:45:02+00:00",
+ "host": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.13"
+ },
+ "docker": "29.8.0",
+ "image_id": "sha256:b426a265eb0e4bd1a0f4814849454dfa0574bcb475f852af908ea06fc0bee6c9",
+ "container": {
+  "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "tshark": "TShark (Wireshark) 4.6.9 (Git commit 2d548b197c75).",
+  "tcpdump": "tcpdump version 4.99.6",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "cpu": "AMD Ryzen 5 5500U with Radeon Graphics",
+  "nproc": "12",
+  "mtu": "1500"
+ },
+ "config": {
+  "CERT_GROUP": "X25519MLKEM768",
+  "CERT_PROFILES": {
+   "ecdsa-p256": 4433,
+   "mldsa44": 4434,
+   "mldsa65": 4435,
+   "mldsa87": 4436,
+   "rsa2048": 4437
+  },
+  "CERT_RTTS_MS": [
+   0,
+   50
+  ],
+  "CH_SCENARIOS": [
+   [
+    "defaut-openssl",
+    "DEFAULT",
+    "X25519MLKEM768"
+   ],
+   [
+    "3-keyshares",
+    "*X25519MLKEM768:*SecP256r1MLKEM768:*X25519",
+    "X25519MLKEM768"
+   ]
+  ],
+  "DEFAULT_PROFILE": "ecdsa-p256",
+  "GROUPS": [
+   [
+    "X25519",
+    "classique"
+   ],
+   [
+    "P-256",
+    "classique"
+   ],
+   [
+    "X25519MLKEM768",
+    "hybride"
+   ],
+   [
+    "SecP256r1MLKEM768",
+    "hybride"
+   ],
+   [
+    "MLKEM768",
+    "post-quantique pur"
+   ]
+  ],
+  "GROUP_CODES": {
+   "29": "X25519",
+   "23": "P-256",
+   "4588": "X25519MLKEM768",
+   "4587": "SecP256r1MLKEM768",
+   "513": "MLKEM768"
+  },
+  "NET_CONDITIONS": [
+   {
+    "name": "rtt0",
+    "rtt_ms": 0,
+    "loss_pct": 0
+   },
+   {
+    "name": "rtt10",
+    "rtt_ms": 10,
+    "loss_pct": 0
+   },
+   {
+    "name": "rtt50",
+    "rtt_ms": 50,
+    "loss_pct": 0
+   },
+   {
+    "name": "rtt100",
+    "rtt_ms": 100,
+    "loss_pct": 0
+   },
+   {
+    "name": "rtt200",
+    "rtt_ms": 200,
+    "loss_pct": 0
+   },
+   {
+    "name": "rtt50_loss1",
+    "rtt_ms": 50,
+    "loss_pct": 1
+   },
+   {
+    "name": "rtt50_loss5",
+    "rtt_ms": 50,
+    "loss_pct": 5
+   }
+  ],
+  "REPS_CERTS": 30,
+  "REPS_LATENCY": 50,
+  "REPS_SIZES": 10,
+  "STIME_CONDITIONS": [
+   "rtt0",
+   "rtt10",
+   "rtt50",
+   "rtt50_loss1"
+  ],
+  "STIME_REPS": 3,
+  "STIME_SECONDS": 10
+ }
+}
