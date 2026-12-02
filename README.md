@@ -2,6 +2,17 @@
 
 Ce dépôt contient le banc de mesure reproductible et les campagnes expérimentales pour évaluer le coût réel du passage à la cryptographie post-quantique dans **TLS 1.3** (OpenSSL 3.5+).
 
+## Version intégrée et remise
+
+Utiliser **`dev`** pour le projet complet (sections 7.1 à 7.4).
+
+- [Tester depuis un clone neuf](docs/reproduction_complete.md)
+- [Préparer le rapport : plan, résultats et figures](report/README.md)
+- [Vérifications locales et limites](docs/validation_2026_12_02.md)
+
+Les campagnes réécrivent leurs résultats : utiliser une copie séparée pour
+les tests rapides si les données historiques doivent être conservées.
+
 ---
 
 ## 👥 Répartition des Tâches du Binôme
@@ -9,7 +20,7 @@ Ce dépôt contient le banc de mesure reproductible et les campagnes expériment
 Conformément aux exigences du sujet 7, le travail est réparti équitablement en 2 volets complémentaires :
 
 ### 🔹 Partie 1 : Banc de Mesure, Coût sur le fil et Performances 
-*Branche Git : `feature/banc-mesures-et-performances`*
+*Branche de développement initiale : `feature/banc-mesures-et-performances` ; contenu intégré dans `dev`.*
 1. **Infrastructure & Reproductibilité (7.1)** :
    - Image Docker figée (OpenSSL 3.5, `tc netem`, `tcpdump`, `tshark`, `python3`) et topologie client/serveur avec `docker compose`.
    - Génération automatique de cinq chaînes de certificats (racine, intermédiaire, feuille) : ECDSA P-256, RSA 2048, ML-DSA-44, ML-DSA-65 et ML-DSA-87.
@@ -29,7 +40,7 @@ Conformément aux exigences du sujet 7, le travail est réparti équitablement e
 ---
 
 ### 🔸 Partie 2 : Scénarios de Dégradation, Repli et Étude Théorique 
-*Branche Git : `feature/degradation-et-theorie`*
+*Branche initialement prévue : `feature/degradation-et-theorie` ; réalisation finale des sections 7.3/7.4 intégrée dans `dev`.*
 1. **Interopérabilité et Dégradation (7.3)** :
    - **Scénario HelloRetryRequest (HRR)** : Forcer un mismatch sur le premier `key_share` pour mesurer le surcoût de 1 RTT supplémentaire (captures `.pcap` à l'appui).
    - **Scénario Repli (Fallback)** : Valider le repli automatique vers un groupe classique face à un pair ou serveur ancien ne supportant que `X25519` ou `P-256`.
@@ -56,7 +67,7 @@ L'orchestrateur tourne **sur l'hôte** et pilote les deux conteneurs. Toutes les
 ### Lancement
 
 ```bash
-git checkout feature/banc-mesures-et-performances
+git switch dev
 python3 scripts/run_all_benchmarks.py            # campagne complète (~30 min)
 python3 scripts/run_all_benchmarks.py --quick    # 3 répétitions, pour tester (~6 min)
 ```
@@ -103,9 +114,9 @@ L'hybride double le volume du handshake. Le ClientHello hybride seul tient encor
 | 50 ms | 102,9 ms | 102,9 ms | 103,5 ms | 103,5 ms | 103,2 ms |
 | 200 ms | 402,9 ms | 403,1 ms | 403,6 ms | 403,6 ms | 403,2 ms |
 
-Le handshake complet (TCP + TLS) dure 2 RTT quel que soit le groupe. L'hybride ajoute environ **0,5 ms**, une valeur constante qui devient négligeable dès qu'il y a du réseau.
+Dans ces essais sans HRR avec chaîne ECDSA, le handshake complet (TCP + TLS) est proche de 2 RTT, quel que soit le groupe. L'hybride ajoute environ **0,5 ms**, une valeur constante qui devient négligeable dès qu'il y a du réseau.
 
-**Perte (RTT 50 ms).** À 1 % de perte, les médianes ne bougent pas. À 5 %, la médiane reste vers 103 ms mais le p95 monte entre 260 et 870 ms pour tous les groupes, à cause des retransmissions TCP. On ne voit pas de pénalité nette liée au post-quantique. Quelques handshakes ont échoué à 5 % de perte, uniquement pour les groupes PQ : 1 sur 50 pour chaque hybride, 2 sur 50 pour MLKEM768. L'échantillon est trop petit pour conclure.
+**Perte (RTT 50 ms).** À 1 % de perte, les médianes ne bougent pas. À 5 %, la médiane reste vers 103 ms mais le p95 monte entre 260 et 870 ms pour tous les groupes, à cause des retransmissions TCP. On ne voit pas de pénalité nette liée au post-quantique. L'analyseur historique n'a pas reconnu 1 mesure sur 50 pour chaque hybride et 2 sur 50 pour MLKEM768, alors que les compteurs d'échec OpenSSL sont nuls. Ces mesures manquantes ne prouvent donc pas des échecs de connexion. Un défaut de réassemblage a été reproduit et corrigé le 2 décembre ; les anciennes captures brutes de latence ne sont pas versionnées et les statistiques historiques sont conservées sans réattribution rétrospective. Voir la [validation](docs/validation_2026_12_02.md).
 
 ### Taille de la chaîne de certificats (groupe X25519MLKEM768), 30 handshakes par cas
 
