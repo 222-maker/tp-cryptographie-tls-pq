@@ -132,6 +132,7 @@ def tshark_rows(pcap: Path):
     cmd = ["tshark", "-r", str(pcap), "-n",
            "-d", f"tcp.port=={PORT_RANGE},tls",
            "-o", "tcp.desegment_tcp_streams:TRUE",
+           "-o", "tcp.reassemble_out_of_order:TRUE",
            "-o", "tls.desegment_ssl_records:TRUE",
            "-o", "tcp.relative_sequence_numbers:TRUE",
            "-T", "fields", "-E", "separator=\t",

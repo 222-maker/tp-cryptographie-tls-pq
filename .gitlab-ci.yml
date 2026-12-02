@@ -54,3 +54,14 @@ benchmark-smoke-job:
     paths:
       - results/ci/
     expire_in: 1 week
+
+
+# Régressions HKDF, HRR, middlebox et capture hors ordre. Le test pcap exige
+# tshark : l'image du banc évite qu'il soit ignoré comme sur un hôte sans tshark.
+unit-tests-job:
+  stage: lint
+  image:
+    name: nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+    entrypoint: [""]
+  script:
+    - python3 -m unittest discover -s tests -v
