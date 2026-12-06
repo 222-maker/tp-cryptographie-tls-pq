@@ -3,35 +3,45 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+    image: tls-pq-bench:latest
     container_name: tls-server
+    hostname: tls-server
+    cap_add:
+      - NET_ADMIN        # tc netem côté serveur
+    environment:
+      # Le serveur accepte les cinq groupes étudiés ; c'est le client qui impose
+      # le groupe en n'en proposant qu'un seul (-groups <G>).
+      - TLS_GROUPS=X25519MLKEM768:SecP256r1MLKEM768:MLKEM768:X25519:P-256
     volumes:
-      - ./certs:/tls/certs
+      - ./certs:/tls/certs:ro
+      - ./scripts:/tls/scripts:ro
     networks:
       - tls-lab
-    command:
-      - s_server
-      - -accept
-      - "4433"
-      - -tls1_3
-      - -cert
-      - /tls/certs/server.crt
-      - -key
-      - /tls/certs/server.key
-      - -groups
-      - X25519
+    entrypoint: ["/bin/bash", "/tls/scripts/server_entrypoint.sh"]
 
   client:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
+    image: tls-pq-bench:latest
     container_name: tls-client
-    entrypoint: ["/bin/sh"]
-    command: ["-c", "while true; do sleep 3600; done"]
+    hostname: tls-client
+    cap_add:
+      - NET_ADMIN        # tc netem côté client
+      - NET_RAW          # tcpdump
+    environment:
+      - SERVER_HOST=tls-server
+    volumes:
+      - ./certs:/tls/certs:ro
+      - ./captures:/tls/captures
+      - ./results:/tls/results
+      - ./scripts:/tls/scripts:ro
+      - ./analysis:/tls/analysis:ro
     depends_on:
       - server
     networks:
       - tls-lab
+    entrypoint: ["/bin/bash", "-c", "sleep infinity"]
 
 networks:
   tls-lab:
     driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "1500"   # MTU Ethernet usuelle, MSS = 1460

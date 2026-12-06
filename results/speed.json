@@ -1,0 +1,227 @@
+[
+ {
+  "alg": "X25519",
+  "kind": "kex",
+  "rep": 1,
+  "derive_per_s": 27501.333333
+ },
+ {
+  "alg": "X25519",
+  "kind": "kex",
+  "rep": 2,
+  "derive_per_s": 27456.856187
+ },
+ {
+  "alg": "X25519",
+  "kind": "kex",
+  "rep": 3,
+  "derive_per_s": 27706.0
+ },
+ {
+  "alg": "P-256",
+  "kind": "kex",
+  "rep": 1,
+  "derive_per_s": 18602.730375
+ },
+ {
+  "alg": "P-256",
+  "kind": "kex",
+  "rep": 2,
+  "derive_per_s": 18394.482759
+ },
+ {
+  "alg": "P-256",
+  "kind": "kex",
+  "rep": 3,
+  "derive_per_s": 16553.103448
+ },
+ {
+  "alg": "ML-KEM-768",
+  "kind": "kem",
+  "rep": 1,
+  "keygen_per_s": 12580.479452,
+  "encaps_per_s": 17031.543624,
+  "decaps_per_s": 11429.666667
+ },
+ {
+  "alg": "ML-KEM-768",
+  "kind": "kem",
+  "rep": 2,
+  "keygen_per_s": 13269.387755,
+  "encaps_per_s": 17013.377926,
+  "decaps_per_s": 11334.666667
+ },
+ {
+  "alg": "ML-KEM-768",
+  "kind": "kem",
+  "rep": 3,
+  "keygen_per_s": 13631.61512,
+  "encaps_per_s": 16711.447811,
+  "decaps_per_s": 10923.666667
+ },
+ {
+  "alg": "X25519MLKEM768",
+  "kind": "kem",
+  "rep": 1,
+  "keygen_per_s": 6915.753425,
+  "encaps_per_s": 5452.525253,
+  "decaps_per_s": 7204.0
+ },
+ {
+  "alg": "X25519MLKEM768",
+  "kind": "kem",
+  "rep": 2,
+  "keygen_per_s": 7700.0,
+  "encaps_per_s": 5763.758389,
+  "decaps_per_s": 6174.666667
+ },
+ {
+  "alg": "X25519MLKEM768",
+  "kind": "kem",
+  "rep": 3,
+  "keygen_per_s": 7394.256757,
+  "encaps_per_s": 6522.073579,
+  "decaps_per_s": 7645.150502
+ },
+ {
+  "alg": "SecP256r1MLKEM768",
+  "kind": "kem",
+  "rep": 1,
+  "keygen_per_s": 9363.389831,
+  "encaps_per_s": 6282.25256,
+  "decaps_per_s": 5347.457627
+ },
+ {
+  "alg": "SecP256r1MLKEM768",
+  "kind": "kem",
+  "rep": 2,
+  "keygen_per_s": 7733.219178,
+  "encaps_per_s": 5162.080537,
+  "decaps_per_s": 5751.689189
+ },
+ {
+  "alg": "SecP256r1MLKEM768",
+  "kind": "kem",
+  "rep": 3,
+  "keygen_per_s": 8563.481229,
+  "encaps_per_s": 4603.030303,
+  "decaps_per_s": 5835.254237
+ },
+ {
+  "alg": "ECDSA-P256",
+  "kind": "sig",
+  "rep": 1,
+  "sign_per_s": 38303.716216,
+  "verify_per_s": 13660.273973
+ },
+ {
+  "alg": "ECDSA-P256",
+  "kind": "sig",
+  "rep": 2,
+  "sign_per_s": 39537.037037,
+  "verify_per_s": 12705.387205
+ },
+ {
+  "alg": "ECDSA-P256",
+  "kind": "sig",
+  "rep": 3,
+  "sign_per_s": 37484.013605,
+  "verify_per_s": 13832.542373
+ },
+ {
+  "alg": "RSA-2048",
+  "kind": "sig",
+  "rep": 1,
+  "keygen_per_s": 17.666667,
+  "sign_per_s": 1443.959732,
+  "verify_per_s": 49806.020067
+ },
+ {
+  "alg": "RSA-2048",
+  "kind": "sig",
+  "rep": 2,
+  "keygen_per_s": 17.940199,
+  "sign_per_s": 1347.474747,
+  "verify_per_s": 44445.333333
+ },
+ {
+  "alg": "RSA-2048",
+  "kind": "sig",
+  "rep": 3,
+  "keygen_per_s": 16.171617,
+  "sign_per_s": 1455.218855,
+  "verify_per_s": 46963.333333
+ },
+ {
+  "alg": "ML-DSA-44",
+  "kind": "sig",
+  "rep": 1,
+  "keygen_per_s": 6409.52381,
+  "sign_per_s": 1051.636364,
+  "verify_per_s": 5631.404959
+ },
+ {
+  "alg": "ML-DSA-44",
+  "kind": "sig",
+  "rep": 2,
+  "keygen_per_s": 6120.274914,
+  "sign_per_s": 1022.181818,
+  "verify_per_s": 5262.44898
+ },
+ {
+  "alg": "ML-DSA-44",
+  "kind": "sig",
+  "rep": 3,
+  "keygen_per_s": 5541.979522,
+  "sign_per_s": 785.251799,
+  "verify_per_s": 5009.583333
+ },
+ {
+  "alg": "ML-DSA-65",
+  "kind": "sig",
+  "rep": 1,
+  "keygen_per_s": 3471.428571,
+  "sign_per_s": 666.315789,
+  "verify_per_s": 3687.044534
+ },
+ {
+  "alg": "ML-DSA-65",
+  "kind": "sig",
+  "rep": 2,
+  "keygen_per_s": 3729.118774,
+  "sign_per_s": 662.323944,
+  "verify_per_s": 3727.68595
+ },
+ {
+  "alg": "ML-DSA-65",
+  "kind": "sig",
+  "rep": 3,
+  "keygen_per_s": 3679.841897,
+  "sign_per_s": 710.071942,
+  "verify_per_s": 4015.04065
+ },
+ {
+  "alg": "ML-DSA-87",
+  "kind": "sig",
+  "rep": 1,
+  "keygen_per_s": 2796.015936,
+  "sign_per_s": 581.052632,
+  "verify_per_s": 2370.930233
+ },
+ {
+  "alg": "ML-DSA-87",
+  "kind": "sig",
+  "rep": 2,
+  "keygen_per_s": 2763.035019,
+  "sign_per_s": 594.642857,
+  "verify_per_s": 2585.714286
+ },
+ {
+  "alg": "ML-DSA-87",
+  "kind": "sig",
+  "rep": 3,
+  "keygen_per_s": 2835.856574,
+  "sign_per_s": 597.849462,
+  "verify_per_s": 2523.828125
+ }
+]

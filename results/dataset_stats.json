@@ -1,0 +1,32 @@
+{
+ "campagne_cout_sur_le_fil": {
+  "configurations": 7,
+  "handshakes_reussis": 70,
+  "tentatives": 70,
+  "echecs": 0
+ },
+ "campagne_latence": {
+  "configurations": 35,
+  "handshakes_reussis": 1746,
+  "tentatives": 1750,
+  "echecs": 4
+ },
+ "campagne_certificats": {
+  "configurations": 10,
+  "handshakes_reussis": 300,
+  "tentatives": 300,
+  "echecs": 0
+ },
+ "campagne_debit": {
+  "configurations": 24,
+  "mesures_s_time": 72
+ },
+ "conditions_netem_non_mesurees": [],
+ "contenu": "Handshakes TLS 1.3 complets entre deux conteneurs (même hôte, pont Docker, MTU 1500), un processus s_client par handshake, capture côté client.",
+ "hors_perimetre": [
+  "pas de reprise de session (PSK) ni de 0-RTT : uniquement des handshakes complets",
+  "pas de vrai réseau physique : RTT et pertes émulés par tc netem",
+  "client OpenSSL uniquement : les ClientHello de navigateurs (GREASE, ECH, ...) ne sont pas reproduits",
+  "débit séquentiel (un client à la fois) : la capacité multi-cœur du serveur n'est pas mesurée"
+ ]
+}

@@ -1,0 +1,67 @@
+stages:
+  - lint
+  - test-certs
+  - benchmark
+
+variables:
+  PYTHONUNBUFFERED: "1"
+
+# Stage 1 : Vérification de la syntaxe du code Python et Bash
+lint-job:
+  stage: lint
+  image: python:3.11-slim
+  script:
+    - echo "=== Vérification de la syntaxe des scripts Python ==="
+    - python3 -m py_compile scripts/*.py analysis/*.py
+    - echo "[OK] Tous les scripts Python sont syntaxiquement valides."
+
+# Stage 2 : Test de la génération automatique des chaînes de certificats
+# (même image figée que le banc : OpenSSL 3.5 avec ML-DSA)
+certs-job:
+  stage: test-certs
+  image:
+    name: nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+    entrypoint: [""]
+  script:
+    - echo "=== Test de génération des chaînes de certificats ==="
+    - bash scripts/generate_certs.sh "$CI_PROJECT_DIR/certs"
+    - for p in ecdsa-p256 rsa2048 mldsa44 mldsa65 mldsa87; do test -f certs/$p/leaf.crt && test -f certs/$p/intermediate.crt || exit 1; done
+    - echo "[OK] Toutes les chaînes ont été générées et vérifiées."
+  artifacts:
+    name: "tls-certificates-${CI_COMMIT_REF_SLUG}"
+    paths:
+      - certs/*/*.crt
+    expire_in: 1 week
+
+# Stage 3 : Test de fumée du banc, sans Docker-in-Docker ni netem :
+# serveur et client dans le même conteneur (interface lo). Vérifie que les cinq
+# groupes sont réellement négociés et que l'analyse tshark aboutit. Les mesures
+# du rapport viennent de scripts/run_all_benchmarks.py (voir README).
+benchmark-smoke-job:
+  stage: benchmark
+  image:
+    name: nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+    entrypoint: [""]
+  variables:
+    SERVER_HOST: "127.0.0.1"
+    TLS_IFACE: "lo"
+  script:
+    - mkdir -p /tls && for d in certs scripts captures results; do ln -sfn "$CI_PROJECT_DIR/$d" /tls/$d; done
+    - bash scripts/generate_certs.sh /tls/certs
+    - (bash scripts/server_entrypoint.sh &) ; sleep 3
+    - for g in X25519 P-256 X25519MLKEM768 SecP256r1MLKEM768 MLKEM768; do python3 scripts/tls_measure.py handshakes --group $g --n 3 --out /tls/results/ci/$g.json --pcap /tls/captures/ci/$g.pcap || exit 1; done
+  artifacts:
+    paths:
+      - results/ci/
+    expire_in: 1 week
+
+
+# Régressions HKDF, HRR, middlebox et capture hors ordre. Le test pcap exige
+# tshark : l'image du banc évite qu'il soit ignoré comme sur un hôte sans tshark.
+unit-tests-job:
+  stage: lint
+  image:
+    name: nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+    entrypoint: [""]
+  script:
+    - python3 -m unittest discover -s tests -v

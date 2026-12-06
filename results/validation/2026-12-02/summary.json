@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "validated_implementation_commit": "b76d623",
+  "scope": "validation rapide locale, pas une nouvelle campagne statistique complète",
+  "unit_tests_in_docker": {
+    "run": 12,
+    "passed": 12,
+    "skipped": 0
+  },
+  "benchmark": {
+    "campagne_cout_sur_le_fil": {
+      "configurations": 7,
+      "handshakes_reussis": 21,
+      "tentatives": 21,
+      "echecs": 0
+    },
+    "campagne_latence": {
+      "configurations": 35,
+      "handshakes_reussis": 105,
+      "tentatives": 105,
+      "echecs": 0
+    },
+    "campagne_certificats": {
+      "configurations": 10,
+      "handshakes_reussis": 30,
+      "tentatives": 30,
+      "echecs": 0
+    },
+    "campagne_debit": {
+      "configurations": 24,
+      "mesures_s_time": 24
+    },
+    "conditions_netem_non_mesurees": [],
+    "contenu": "Handshakes TLS 1.3 complets entre deux conteneurs (mÃªme hÃ´te, pont Docker, MTU 1500), un processus s_client par handshake, capture cÃ´tÃ© client.",
+    "hors_perimetre": [
+      "pas de reprise de session (PSK) ni de 0-RTT : uniquement des handshakes complets",
+      "pas de vrai rÃ©seau physique : RTT et pertes Ã©mulÃ©s par tc netem",
+      "client OpenSSL uniquement : les ClientHello de navigateurs (GREASE, ECH, ...) ne sont pas reproduits",
+      "dÃ©bit sÃ©quentiel (un client Ã  la fois) : la capacitÃ© multi-cÅ“ur du serveur n'est pas mesurÃ©e"
+    ]
+  },
+  "degradation": {
+    "attempts": 78,
+    "expected_behavior_observed": 78,
+    "hrr_overhead_ms": {
+      "0": -0.263,
+      "50": 50.985
+    }
+  },
+  "svg_plots": 9,
+  "initial_failure": {
+    "case": "SecP256r1MLKEM768 / RTT50 / perte5%",
+    "openssl_successes": 3,
+    "parsed_before_fix": 2,
+    "parsed_after_fix": 3,
+    "regression_fixture": "tests/fixtures/serverhello_out_of_order.pcap"
+  },
+  "logs_sha256": {
+    "benchmark-validation.txt": "c1cce81f0df2b23fff2aaaa6b68caaf25fe9e6fcaf36b11594d194dba639a2d6",
+    "remaining-validation.txt": "209e8677454ba85cb4849e2f003fee5b8b1afde2283904373ec65a5bcd134d62",
+    "latency-fixed-validation.txt": "468a16f9163de9592ac41778207132567409966ac8c0b88557b2048096359664",
+    "degradation-validation.txt": "7836509e3d0ca9760dadfde61c65700babb63cdf0563286b649cd2f3a5726682"
+  },
+  "ci": "job ajouté ; pipeline distante non exécutée dans cette validation"
+}

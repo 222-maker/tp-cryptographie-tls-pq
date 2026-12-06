@@ -1,0 +1,27 @@
+Initialisation du banc isol�...
+hrr_baseline_rtt0: PASS, median=4.051
+hrr_forced_rtt0: PASS, median=3.788
+fallback_x25519_rtt0: PASS, median=2.937
+fallback_p256_rtt0: PASS, median=2.779
+fallback_hrr_rtt0: PASS, median=3.53
+fallback_no_common_rtt0: PASS, median=None
+middlebox_classic_pass_rtt0: PASS, median=7.66
+middlebox_classic_rst_rtt0: PASS, median=7.064
+middlebox_classic_drop_rtt0: PASS, median=7.613
+middlebox_hybrid_small_rtt0: PASS, median=8.784
+middlebox_large_pass_rtt0: PASS, median=7.224
+middlebox_large_rst_rtt0: PASS, median=None
+middlebox_large_drop_rtt0: PASS, median=None
+hrr_baseline_rtt50: PASS, median=105.649
+hrr_forced_rtt50: PASS, median=156.634
+fallback_x25519_rtt50: PASS, median=105.367
+fallback_p256_rtt50: PASS, median=105.387
+fallback_hrr_rtt50: PASS, median=156.734
+fallback_no_common_rtt50: PASS, median=None
+middlebox_classic_pass_rtt50: PASS, median=110.077
+middlebox_classic_rst_rtt50: PASS, median=108.68
+middlebox_classic_drop_rtt50: PASS, median=109.761
+middlebox_hybrid_small_rtt50: PASS, median=110.184
+middlebox_large_pass_rtt50: PASS, median=110.588
+middlebox_large_rst_rtt50: PASS, median=None
+middlebox_large_drop_rtt50: PASS, median=None

@@ -1,0 +1,25 @@
+{
+ "group": "P-256",
+ "profile": "ecdsa-p256",
+ "condition": "rtt50_loss1",
+ "rtt_ms": 50.0,
+ "loss_pct": 1.0,
+ "check_output_group": "P-256",
+ "runs": [
+  {
+   "connections": 70,
+   "seconds": 11,
+   "handshakes_per_s": 6.36
+  },
+  {
+   "connections": 91,
+   "seconds": 11,
+   "handshakes_per_s": 8.27
+  },
+  {
+   "connections": 92,
+   "seconds": 11,
+   "handshakes_per_s": 8.36
+  }
+ ]
+}

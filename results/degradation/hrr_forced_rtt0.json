@@ -1,0 +1,456 @@
+{
+  "case": "hrr_forced",
+  "measured_at_utc": "2026-12-01T11:12:12.216446+00:00",
+  "rtt_added_ms": 0.0,
+  "groups_offered": "*P-256:X25519MLKEM768",
+  "expected_group": "X25519MLKEM768",
+  "expected_hrr": 1,
+  "expected_outcome": "success",
+  "attempts": [
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 26.396
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 31.533
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 26.617
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 25.353
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 25.257
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 47.265
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 27.515
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 23.64
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 22.067
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "verified": true,
+      "output": "Connecting to 172.19.0.3\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: C=FR, O=TP-Crypto-PQC, CN=tls-server\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: tls-server\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+      "elapsed_ms": 28.795
+    }
+  ],
+  "measurements": [
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56580,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 8.736,
+      "evidence_frames": {
+        "client_hello": [
+          4,
+          8
+        ],
+        "hrr": [
+          6
+        ],
+        "server_hello": [
+          9
+        ],
+        "client_finished": [
+          12
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 0,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56582,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 8.057,
+      "evidence_frames": {
+        "client_hello": [
+          24,
+          28
+        ],
+        "hrr": [
+          26
+        ],
+        "server_hello": [
+          29
+        ],
+        "client_finished": [
+          32
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 1,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56596,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 6.098,
+      "evidence_frames": {
+        "client_hello": [
+          44,
+          48
+        ],
+        "hrr": [
+          46
+        ],
+        "server_hello": [
+          49
+        ],
+        "client_finished": [
+          52
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 2,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56600,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 6.331,
+      "evidence_frames": {
+        "client_hello": [
+          64,
+          68
+        ],
+        "hrr": [
+          66
+        ],
+        "server_hello": [
+          69
+        ],
+        "client_finished": [
+          72
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 3,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56608,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 6.761,
+      "evidence_frames": {
+        "client_hello": [
+          84,
+          88
+        ],
+        "hrr": [
+          86
+        ],
+        "server_hello": [
+          89
+        ],
+        "client_finished": [
+          92
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 4,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56614,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 7.342,
+      "evidence_frames": {
+        "client_hello": [
+          104,
+          108
+        ],
+        "hrr": [
+          106
+        ],
+        "server_hello": [
+          109
+        ],
+        "client_finished": [
+          112
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 5,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56618,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 7.631,
+      "evidence_frames": {
+        "client_hello": [
+          123,
+          127
+        ],
+        "hrr": [
+          125
+        ],
+        "server_hello": [
+          128
+        ],
+        "client_finished": [
+          131
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 6,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56632,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 5.734,
+      "evidence_frames": {
+        "client_hello": [
+          143,
+          147
+        ],
+        "hrr": [
+          145
+        ],
+        "server_hello": [
+          148
+        ],
+        "client_finished": [
+          151
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 7,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56644,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 6.156,
+      "evidence_frames": {
+        "client_hello": [
+          163,
+          167
+        ],
+        "hrr": [
+          165
+        ],
+        "server_hello": [
+          168
+        ],
+        "client_finished": [
+          171
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 8,
+      "passed": true
+    },
+    {
+      "client_hellos": 2,
+      "hrr_count": 1,
+      "server_hellos": 1,
+      "client_port": 56652,
+      "negotiated_group": "X25519MLKEM768",
+      "client_finished": true,
+      "reset": false,
+      "server_reset": false,
+      "alerts": [
+        0,
+        0
+      ],
+      "first_keyshares": [
+        23
+      ],
+      "t_total_ms": 6.294,
+      "evidence_frames": {
+        "client_hello": [
+          183,
+          187
+        ],
+        "hrr": [
+          185
+        ],
+        "server_hello": [
+          188
+        ],
+        "client_finished": [
+          191
+        ]
+      },
+      "client_hello_bytes": 266,
+      "first_client_flight_segments": 1,
+      "tcp_stream": 9,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "median_total_ms": 6.546,
+  "pcap": "captures/degradation/hrr_forced_rtt0.pcap"
+}

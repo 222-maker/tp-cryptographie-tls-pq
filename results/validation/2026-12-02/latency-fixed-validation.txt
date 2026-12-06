@@ -1,0 +1,196 @@
+$ docker run --rm --entrypoint bash -v C:\Users\imads\Documents\ChatGPT\crytpot\validation-20261202\certs:/tls/certs -v C:\Users\imads\Documents\ChatGPT\crytpot\validation-20261202\scripts:/tls/scripts:ro tls-pq-bench:latest /tls/scripts/generate_certs.sh
+OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+=== ecdsa-p256 ===
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=Intermediate CA ecdsa-p256
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=tls-server
+/tls/certs/ecdsa-p256/leaf.crt: OK
+ecdsa-p256 leaf_der=525 intermediate_der=493 chaine_envoyee=1018
+=== rsa2048 ===
+..........+....+.....+..........+......+.....+...+++++++++++++++++++++++++++++++++++++++*...+...+.+++++++++++++++++++++++++++++++++++++++*.+.........+..+...+.+..............+...............+.+.....+....+......+.....+.+.....+......+...+......+......+.......+...+........+......+.+...+......+.........+.........+........+............+.+.....+.........+.+.....+.+.....+...+...+....+.....+.....................+....+...+..+....+......+...+...+.........+...............+.....+.+..............+.+........+.......+...+..+...+......+.+..+.+.........+........+...+.........................+..............+.+..+...+......+.+..+.......+...+...............+............+...+..+....+..+...+............+...+.+...+..+...+.+.....+.........+..........+..+...+...+....+.........+.........+.....+.......+..............+.+......+..+.+...........+...+.............+..+...............+..........+......+..+.........+....+..+.......+.....+......+.+...+.....+.......+.....+.+....................+.......+..+.....................+...+.......+..+.......+...+.....+.+..+............+...+...+....+..+..........+.........+............+..............+......+.........+......+.......+......+......+...+......+..+..........+..+.+.....+......+...+......+....+............+.....+.+...+..+...+..........+..+....+.....+....+.........+...+.........+........+.......+.....+.+..+.+......+...+...+.....+.............+...........+......+...............+.......+........+.......+..+...+.....................+....+..+......+...+.......+........+......+....+..+.........+..........+..............+.+...+...........+.+.....+.+.....+.......+..+..........+......+...+.....+....+.....+............+......+.......+.....+......+.........+......+.+......+...+..+...+.+...........+..........+............+.................+...+.+..+..........+.....+.......+............+........+......+.++++++
+.....+....+..+...+....+...+..+...+....+...+...+...+++++++++++++++++++++++++++++++++++++++*....+.+.........+...........+.......+......+..+............+.+.....+.........+.+.....+.......+..+...+.......+......+.........+............+.....+...+......+.+......+++++++++++++++++++++++++++++++++++++++*.+........+.+..+.........++++++
+.+....+...........+.......+++++++++++++++++++++++++++++++++++++++*..+...+++++++++++++++++++++++++++++++++++++++*.+......+.........+...+...+...+.....+......+.+.........+...+......+..+.......+...........+.........+......+.+...........+............+.........................+..+...+................+......+......+..+......+.......+...+.....++++++
+.+.+...+.................+...+.+...........+++++++++++++++++++++++++++++++++++++++*...+...+.+......+..+.+..+....+...+...+..+......+++++++++++++++++++++++++++++++++++++++*..+......+........+................+..+...+.......+...+..+.......+........+...+.........++++++
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=Intermediate CA rsa2048
+..+.........+....+...+...+.....+.........+...+.......+..+....+..+...+.+......+.....+.........+.+..+......+.+.....+..................+...+.......+........+...+....+..+..........+...+..+......+...+.+...+...+.........+......+..+......+.......+..+.+.....+....+..+..........+++++++++++++++++++++++++++++++++++++++*.+.....................+++++++++++++++++++++++++++++++++++++++*........+.......+...........+..........+........+.+...+..+....+...........+...+.+..+.......+..+.+..............+.+.....+..........+.........+...+..+...+...+.......+......+..+...+.+......+.........+......+.....+..........+..+.......+.....+....+..+.......+............+...+..+....+.....+...............+.+......+...+.....+.+.....+....+...........+.+..+...+....+.....+....+.....+....+........+....+.....+.............+.....+......+.......+..+.............+.....+....+...........+...+....+..+.+...+.....+.......+...+...........+...+...+.......+.....+...+.......+..+.........+.......+..+......+.......+....................+.......+......+......++++++
+.....+++++++++++++++++++++++++++++++++++++++*.......+...+....+.................+.+++++++++++++++++++++++++++++++++++++++*.+.....+......+.+...+...+........+....+...+..+.............+...+.....+.+...+...+.....+.......+......+.....+......+.+..+.......+.....+.........+.........+...+.......+..+.........+............+.........+.+..+.......+...+..............................+......+......+...+......+......+........+.+...........+....+............+..............+...............+.............+..+....+..............+...+....+...+..+.+........+.........+..........+...++++++
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=tls-server
+/tls/certs/rsa2048/leaf.crt: OK
+rsa2048 leaf_der=918 intermediate_der=883 chaine_envoyee=1801
+=== mldsa44 ===
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=Intermediate CA mldsa44
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=tls-server
+/tls/certs/mldsa44/leaf.crt: OK
+mldsa44 leaf_der=4118 intermediate_der=4083 chaine_envoyee=8201
+=== mldsa65 ===
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=Intermediate CA mldsa65
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=tls-server
+/tls/certs/mldsa65/leaf.crt: OK
+mldsa65 leaf_der=5646 intermediate_der=5612 chaine_envoyee=11258
+=== mldsa87 ===
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=Intermediate CA mldsa87
+Certificate request self-signature ok
+subject=C=FR, O=TP-Crypto-PQC, CN=tls-server
+/tls/certs/mldsa87/leaf.crt: OK
+mldsa87 leaf_der=7605 intermediate_der=7570 chaine_envoyee=15175
+$ docker compose up -d --force-recreate
+ Network validation-20261202_tls-lab Creating 
+ Network validation-20261202_tls-lab Creating 
+ Network validation-20261202_tls-lab Created 
+ Network validation-20261202_tls-lab Created 
+ Container tls-server Creating 
+ Container tls-server Created 
+ Container tls-client Creating 
+ Container tls-client Created 
+ Container tls-server Starting 
+ Container tls-server Started 
+ Container tls-client Starting 
+ Container tls-client Started 
+$ docker exec tls-client ethtool -K eth0 tso off gso off gro off
+$ docker exec tls-server ethtool -K eth0 tso off gso off gro off
+$ docker exec tls-client tc qdisc add dev eth0 root netem delay 1ms
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-client sh -c nc -z tls-server 4433
+$ docker exec tls-client sh -c nc -z tls-server 4434
+$ docker exec tls-client sh -c nc -z tls-server 4435
+$ docker exec tls-client sh -c nc -z tls-server 4436
+$ docker exec tls-client sh -c nc -z tls-server 4437
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519 --profile ecdsa-p256 --n 3 --tag rtt0 --rtt 0 --loss 0 --out /tls/results/latency/rtt0_X25519.json --pcap /tls/captures/raw/latency_rtt0_X25519.pcap
+[rtt0] X25519             ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group P-256 --profile ecdsa-p256 --n 3 --tag rtt0 --rtt 0 --loss 0 --out /tls/results/latency/rtt0_P-256.json --pcap /tls/captures/raw/latency_rtt0_P-256.pcap
+[rtt0] P-256              ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt0 --rtt 0 --loss 0 --out /tls/results/latency/rtt0_X25519MLKEM768.json --pcap /tls/captures/raw/latency_rtt0_X25519MLKEM768.pcap
+[rtt0] X25519MLKEM768     ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group SecP256r1MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt0 --rtt 0 --loss 0 --out /tls/results/latency/rtt0_SecP256r1MLKEM768.json --pcap /tls/captures/raw/latency_rtt0_SecP256r1MLKEM768.pcap
+[rtt0] SecP256r1MLKEM768  ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt0 --rtt 0 --loss 0 --out /tls/results/latency/rtt0_MLKEM768.json --pcap /tls/captures/raw/latency_rtt0_MLKEM768.pcap
+[rtt0] MLKEM768           ecdsa-p256 ok=3/3
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-client tc qdisc add dev eth0 root netem limit 10000 delay 5ms
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc add dev eth0 root netem limit 10000 delay 5ms
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519 --profile ecdsa-p256 --n 3 --tag rtt10 --rtt 10 --loss 0 --out /tls/results/latency/rtt10_X25519.json --pcap /tls/captures/raw/latency_rtt10_X25519.pcap
+[rtt10] X25519             ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group P-256 --profile ecdsa-p256 --n 3 --tag rtt10 --rtt 10 --loss 0 --out /tls/results/latency/rtt10_P-256.json --pcap /tls/captures/raw/latency_rtt10_P-256.pcap
+[rtt10] P-256              ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt10 --rtt 10 --loss 0 --out /tls/results/latency/rtt10_X25519MLKEM768.json --pcap /tls/captures/raw/latency_rtt10_X25519MLKEM768.pcap
+[rtt10] X25519MLKEM768     ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group SecP256r1MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt10 --rtt 10 --loss 0 --out /tls/results/latency/rtt10_SecP256r1MLKEM768.json --pcap /tls/captures/raw/latency_rtt10_SecP256r1MLKEM768.pcap
+[rtt10] SecP256r1MLKEM768  ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt10 --rtt 10 --loss 0 --out /tls/results/latency/rtt10_MLKEM768.json --pcap /tls/captures/raw/latency_rtt10_MLKEM768.pcap
+[rtt10] MLKEM768           ecdsa-p256 ok=3/3
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-client tc qdisc add dev eth0 root netem limit 10000 delay 25ms
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc add dev eth0 root netem limit 10000 delay 25ms
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519 --profile ecdsa-p256 --n 3 --tag rtt50 --rtt 50 --loss 0 --out /tls/results/latency/rtt50_X25519.json --pcap /tls/captures/raw/latency_rtt50_X25519.pcap
+[rtt50] X25519             ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group P-256 --profile ecdsa-p256 --n 3 --tag rtt50 --rtt 50 --loss 0 --out /tls/results/latency/rtt50_P-256.json --pcap /tls/captures/raw/latency_rtt50_P-256.pcap
+[rtt50] P-256              ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50 --rtt 50 --loss 0 --out /tls/results/latency/rtt50_X25519MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_X25519MLKEM768.pcap
+[rtt50] X25519MLKEM768     ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group SecP256r1MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50 --rtt 50 --loss 0 --out /tls/results/latency/rtt50_SecP256r1MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_SecP256r1MLKEM768.pcap
+[rtt50] SecP256r1MLKEM768  ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50 --rtt 50 --loss 0 --out /tls/results/latency/rtt50_MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_MLKEM768.pcap
+[rtt50] MLKEM768           ecdsa-p256 ok=3/3
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-client tc qdisc add dev eth0 root netem limit 10000 delay 50ms
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc add dev eth0 root netem limit 10000 delay 50ms
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519 --profile ecdsa-p256 --n 3 --tag rtt100 --rtt 100 --loss 0 --out /tls/results/latency/rtt100_X25519.json --pcap /tls/captures/raw/latency_rtt100_X25519.pcap
+[rtt100] X25519             ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group P-256 --profile ecdsa-p256 --n 3 --tag rtt100 --rtt 100 --loss 0 --out /tls/results/latency/rtt100_P-256.json --pcap /tls/captures/raw/latency_rtt100_P-256.pcap
+[rtt100] P-256              ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt100 --rtt 100 --loss 0 --out /tls/results/latency/rtt100_X25519MLKEM768.json --pcap /tls/captures/raw/latency_rtt100_X25519MLKEM768.pcap
+[rtt100] X25519MLKEM768     ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group SecP256r1MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt100 --rtt 100 --loss 0 --out /tls/results/latency/rtt100_SecP256r1MLKEM768.json --pcap /tls/captures/raw/latency_rtt100_SecP256r1MLKEM768.pcap
+[rtt100] SecP256r1MLKEM768  ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt100 --rtt 100 --loss 0 --out /tls/results/latency/rtt100_MLKEM768.json --pcap /tls/captures/raw/latency_rtt100_MLKEM768.pcap
+[rtt100] MLKEM768           ecdsa-p256 ok=3/3
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-client tc qdisc add dev eth0 root netem limit 10000 delay 100ms
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc add dev eth0 root netem limit 10000 delay 100ms
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519 --profile ecdsa-p256 --n 3 --tag rtt200 --rtt 200 --loss 0 --out /tls/results/latency/rtt200_X25519.json --pcap /tls/captures/raw/latency_rtt200_X25519.pcap
+[rtt200] X25519             ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group P-256 --profile ecdsa-p256 --n 3 --tag rtt200 --rtt 200 --loss 0 --out /tls/results/latency/rtt200_P-256.json --pcap /tls/captures/raw/latency_rtt200_P-256.pcap
+[rtt200] P-256              ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt200 --rtt 200 --loss 0 --out /tls/results/latency/rtt200_X25519MLKEM768.json --pcap /tls/captures/raw/latency_rtt200_X25519MLKEM768.pcap
+[rtt200] X25519MLKEM768     ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group SecP256r1MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt200 --rtt 200 --loss 0 --out /tls/results/latency/rtt200_SecP256r1MLKEM768.json --pcap /tls/captures/raw/latency_rtt200_SecP256r1MLKEM768.pcap
+[rtt200] SecP256r1MLKEM768  ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt200 --rtt 200 --loss 0 --out /tls/results/latency/rtt200_MLKEM768.json --pcap /tls/captures/raw/latency_rtt200_MLKEM768.pcap
+[rtt200] MLKEM768           ecdsa-p256 ok=3/3
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-client tc qdisc add dev eth0 root netem limit 10000 delay 25ms loss 1%
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc add dev eth0 root netem limit 10000 delay 25ms loss 1%
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519 --profile ecdsa-p256 --n 3 --tag rtt50_loss1 --rtt 50 --loss 1 --out /tls/results/latency/rtt50_loss1_X25519.json --pcap /tls/captures/raw/latency_rtt50_loss1_X25519.pcap
+[rtt50_loss1] X25519             ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group P-256 --profile ecdsa-p256 --n 3 --tag rtt50_loss1 --rtt 50 --loss 1 --out /tls/results/latency/rtt50_loss1_P-256.json --pcap /tls/captures/raw/latency_rtt50_loss1_P-256.pcap
+[rtt50_loss1] P-256              ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50_loss1 --rtt 50 --loss 1 --out /tls/results/latency/rtt50_loss1_X25519MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_loss1_X25519MLKEM768.pcap
+[rtt50_loss1] X25519MLKEM768     ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group SecP256r1MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50_loss1 --rtt 50 --loss 1 --out /tls/results/latency/rtt50_loss1_SecP256r1MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_loss1_SecP256r1MLKEM768.pcap
+[rtt50_loss1] SecP256r1MLKEM768  ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50_loss1 --rtt 50 --loss 1 --out /tls/results/latency/rtt50_loss1_MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_loss1_MLKEM768.pcap
+[rtt50_loss1] MLKEM768           ecdsa-p256 ok=3/3
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-client tc qdisc add dev eth0 root netem limit 10000 delay 25ms loss 5%
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc add dev eth0 root netem limit 10000 delay 25ms loss 5%
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519 --profile ecdsa-p256 --n 3 --tag rtt50_loss5 --rtt 50 --loss 5 --out /tls/results/latency/rtt50_loss5_X25519.json --pcap /tls/captures/raw/latency_rtt50_loss5_X25519.pcap
+[rtt50_loss5] X25519             ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group P-256 --profile ecdsa-p256 --n 3 --tag rtt50_loss5 --rtt 50 --loss 5 --out /tls/results/latency/rtt50_loss5_P-256.json --pcap /tls/captures/raw/latency_rtt50_loss5_P-256.pcap
+[rtt50_loss5] P-256              ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group X25519MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50_loss5 --rtt 50 --loss 5 --out /tls/results/latency/rtt50_loss5_X25519MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_loss5_X25519MLKEM768.pcap
+[rtt50_loss5] X25519MLKEM768     ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group SecP256r1MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50_loss5 --rtt 50 --loss 5 --out /tls/results/latency/rtt50_loss5_SecP256r1MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_loss5_SecP256r1MLKEM768.pcap
+[rtt50_loss5] SecP256r1MLKEM768  ecdsa-p256 ok=3/3
+$ docker exec tls-client python3 /tls/scripts/tls_measure.py handshakes --group MLKEM768 --profile ecdsa-p256 --n 3 --tag rtt50_loss5 --rtt 50 --loss 5 --out /tls/results/latency/rtt50_loss5_MLKEM768.json --pcap /tls/captures/raw/latency_rtt50_loss5_MLKEM768.pcap
+[rtt50_loss5] MLKEM768           ecdsa-p256 ok=3/3
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker exec tls-client python3 /tls/analysis/generate_plots.py
+[csv] results/summary_sizes.csv
+[svg] results/plots/plot_message_sizes.svg
+[svg] results/plots/plot_handshake_volume.svg
+[svg] results/plots/plot_tcp_segments.svg
+[csv] results/summary_latency.csv
+[svg] results/plots/plot_latency_vs_rtt.svg
+[svg] results/plots/plot_latency_loss.svg
+[csv] results/summary_certs.csv
+[svg] results/plots/plot_cert_chain_impact.svg
+[svg] results/plots/plot_cert_latency.svg
+[csv] results/summary_throughput.csv
+[svg] results/plots/plot_throughput.svg
+[csv] results/summary_speed.csv
+[svg] results/plots/plot_crypto_cost.svg
+[json] results/dataset_stats.json
+$ docker exec tls-client tc qdisc del dev eth0 root
+$ docker exec tls-server tc qdisc del dev eth0 root
+$ docker compose down
+ Container tls-client Stopping 
+ Container tls-client Stopped 
+ Container tls-client Removing 
+ Container tls-client Removed 
+ Container tls-server Stopping 
+ Container tls-server Stopped 
+ Container tls-server Removing 
+ Container tls-server Removed 
+ Network validation-20261202_tls-lab Removing 
+ Network validation-20261202_tls-lab Removed 
+
+[OK] Campagne termin�e en 126 s. R�sultats : C:\Users\imads\Documents\ChatGPT\crytpot\validation-20261202\results

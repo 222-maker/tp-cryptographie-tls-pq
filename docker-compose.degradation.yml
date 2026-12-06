@@ -1,0 +1,34 @@
+name: tls-pq-degradation
+services:
+  init:
+    image: tls-pq-bench:latest
+    volumes:
+      - degradation-certs:/tls/certs
+      - ./scripts:/tls/scripts:ro
+    entrypoint: ["bash", "/tls/scripts/generate_certs.sh"]
+  server:
+    image: tls-pq-bench:latest
+    cap_add: [NET_ADMIN]
+    volumes:
+      - degradation-certs:/tls/certs:ro
+      - ./scripts:/tls/scripts:ro
+      - ./results/degradation:/tls/results/degradation
+    entrypoint: ["python3", "/tls/scripts/degradation_server.py"]
+    networks: [lab]
+  client:
+    image: tls-pq-bench:latest
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - degradation-certs:/tls/certs:ro
+      - ./scripts:/tls/scripts:ro
+      - ./captures/degradation:/tls/captures/degradation
+      - ./results/degradation:/tls/results/degradation
+    entrypoint: ["sleep", "infinity"]
+    networks: [lab]
+networks:
+  lab:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "1500"
+volumes:
+  degradation-certs:

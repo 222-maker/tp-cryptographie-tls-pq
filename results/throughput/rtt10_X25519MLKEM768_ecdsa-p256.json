@@ -1,0 +1,25 @@
+{
+ "group": "X25519MLKEM768",
+ "profile": "ecdsa-p256",
+ "condition": "rtt10",
+ "rtt_ms": 10.0,
+ "loss_pct": 0.0,
+ "check_output_group": "X25519MLKEM768",
+ "runs": [
+  {
+   "connections": 445,
+   "seconds": 11,
+   "handshakes_per_s": 40.45
+  },
+  {
+   "connections": 462,
+   "seconds": 11,
+   "handshakes_per_s": 42.0
+  },
+  {
+   "connections": 458,
+   "seconds": 11,
+   "handshakes_per_s": 41.64
+  }
+ ]
+}
