@@ -171,26 +171,41 @@ tp-cryptographie-tls-pq/
 ├── .gitattributes              # Fins de ligne LF forcées sur les scripts shell
 ├── docker/Dockerfile           # Image figée : OpenSSL 3.5, tc netem, tcpdump, tshark
 ├── docker-compose.yml          # Conteneurs client et serveur (cap NET_ADMIN)
+├── docker-compose.degradation.yml  # Banc isolé de la section 7.3 (HRR, repli, middlebox)
+├── .gitlab-ci.yml              # Pipeline : syntaxe, tests, certificats, test de fumée
 ├── certs/                      # Chaînes de certificats (régénérées, non versionnées)
 ├── captures/
 │   ├── sizes/                  # Captures pcap de la campagne « coût sur le fil »
+│   ├── degradation/            # Captures des scénarios 7.3
 │   └── raw/                    # Captures des autres campagnes (non versionnées)
 ├── docs/
-│   └── tls_handshake_sequence.md   # Diagrammes de séquence avec tailles mesurées
+│   ├── tls_handshake_sequence.md   # Diagrammes de séquence avec tailles mesurées
+│   ├── degradation_7_3.md      # Rapport 7.3 : HRR, repli, middlebox
+│   ├── key_schedule_7_4.md     # Key schedule TLS 1.3 et hybridation
+│   ├── securite_7_4.md         # Menaces et priorité de migration
+│   ├── reproduction_complete.md    # Tester depuis un clone neuf
+│   └── validation_2026_12_02.md    # Vérifications locales et limites
+├── report/README.md            # Plan du rapport, résultats et figures
 ├── scripts/
-│   ├── run_all_benchmarks.py   # Orchestrateur hôte (aussi en .sh et .ps1)
+│   ├── run_all_benchmarks.py   # Orchestrateur hôte 7.1/7.2 (aussi en .sh et .ps1)
 │   ├── bench_config.py         # Groupes, conditions réseau, répétitions
 │   ├── tls_measure.py          # Mesures dans le conteneur client (s_client + tshark)
 │   ├── generate_certs.sh       # Génération des cinq chaînes de certificats
-│   └── server_entrypoint.sh    # Un s_server par profil de certificat
+│   ├── server_entrypoint.sh    # Un s_server par profil de certificat
+│   ├── run_degradation.py      # Orchestrateur des scénarios 7.3
+│   └── degradation_*.py        # Serveur, client de mesure et middlebox simulée (7.3)
 ├── analysis/
-│   └── generate_plots.py       # Statistiques et courbes à partir des mesures
+│   ├── generate_plots.py       # Statistiques et courbes à partir des mesures
+│   └── summarize_degradation.py    # Synthèse des scénarios 7.3
+├── tests/                      # Tests unitaires : HKDF (vecteurs RFC), HRR, middlebox, réassemblage
 └── results/
     ├── summary_*.csv           # Synthèses : sizes, latency, certs, throughput, speed
     ├── sizes/ latency/ certs/ throughput/   # Mesures brutes (JSON, un fichier par cas)
     ├── speed.json              # Sorties d'openssl speed
     ├── environment.json        # Versions, CPU, noyau, configuration du banc
     ├── dataset_stats.json      # Nombre de mesures et d'échecs par campagne
+    ├── degradation/            # Mesures et synthèses des scénarios 7.3
+    ├── validation/             # Traces de la validation du 2 décembre
     └── plots/                  # Courbes SVG
 ```
 
